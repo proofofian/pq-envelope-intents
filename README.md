@@ -29,6 +29,73 @@ The spend ledger lives on chain in `EnvelopeRegistry`, so restarting the agent c
 
 Every swap in every mode passes the same envelope checks and shares the same ledger.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+  Owner["Owner<br/>Falcon-512 account"]
+  Agent["Trading agent<br/>Falcon-512 account"]
+  Solver["Solver<br/>any account"]
+  Session["Session key<br/>ECDSA, at most 1 hour"]
+  Registry["EnvelopeRegistry<br/>eight limits and the on-chain ledger"]
+  Vault["Settlement<br/>the owner's vault"]
+  Pool["MiniAMM pool"]
+  Owner -- "writes the envelope, sets sessions" --> Registry
+  Owner -- "deposits, withdraws, approves over theta" --> Vault
+  Agent -- "Mode A: submit_intent" --> Vault
+  Agent -. "Mode B: signs one Merkle root" .-> Solver
+  Solver -- "register_root, submit_batch" --> Vault
+  Session -- "Mode C: submit_intent" --> Vault
+  Vault -- "checks every intent, records spend" --> Registry
+  Vault -- "swaps from the vault" --> Pool
+```
+
+Every intent, whatever the mode, goes through the same checks in the same order. The first one that fails refuses the intent with its own reason, such as `c_tx` or `M: pool`. A session key's swap is also held to the session's own expiry and spend cap:
+
+```mermaid
+flowchart TD
+  In["Intent"] --> Who("From the agent, its live session,<br/>or a proven leaf of a signed root?")
+  Who -- yes --> W("W: inside the window,<br/>deadline within 600 s?")
+  W -- yes --> A("A: min_out within<br/>50 bps of the quote?")
+  A -- yes --> M("M and S: allowed pool,<br/>or its named backup at a price as good?")
+  M -- yes --> K("K: both tokens allowed?")
+  K -- yes --> Tx("c_tx: worth 500 USDC or less?")
+  Tx -- yes --> Cum("c_cum: today's total stays<br/>within 2,000 USDC?")
+  Cum -- yes --> Th("theta: worth more<br/>than 400 USDC?")
+  Th -- no --> Swap["Swap from the vault,<br/>add to the ledger"]
+  Th -- yes --> Pend["Wait for the owner's<br/>Falcon-signed approval"]
+  Who -- no --> Stop["Refused with that rule's reason"]
+  W -- no --> Stop
+  A -- no --> Stop
+  M -- no --> Stop
+  K -- no --> Stop
+  Tx -- no --> Stop
+  Cum -- no --> Stop
+```
+
+Mode B in one picture: the Falcon signature is checked once, inside the agent's own account, and then covers every intent in the batch.
+
+```mermaid
+sequenceDiagram
+  participant Ag as Agent (Falcon key)
+  participant So as Solver
+  participant Se as Settlement
+  participant Ac as Agent account
+  participant Re as EnvelopeRegistry
+  participant Po as Pool
+  Ag->>Ag: build a Merkle tree over N intents
+  Ag->>So: root, Falcon signature, intents and proofs
+  So->>Se: register_root(root, N, expiry, signature)
+  Se->>Ac: is_valid_signature(message, signature)
+  Ac-->>Se: valid (Falcon-512 checked once)
+  So->>Se: submit_batch(intents with proofs)
+  loop each intent
+    Se->>Se: proof valid, leaf not used before
+    Se->>Re: envelope checks, record spend
+    Se->>Po: swap from the vault
+  end
+```
+
 ## Results
 
 All figures come from a local starknet-devnet 0.9.0 with Scarb 2.18.0 and Starknet Foundry 0.59.0. Devnet gas prices are not mainnet prices, so the comparison is in L2 gas.
@@ -44,6 +111,8 @@ All figures come from a local starknet-devnet 0.9.0 with Scarb 2.18.0 and Starkn
 OpenZeppelin's benchmark (`cairo-pq-verifiers` README at commit `bece5c0`) puts the Falcon-512 Poseidon verifier alone at 12,045,449 L2 gas, against 30,855 for an ECDSA verify. Inside a real transaction the premium is 27.5M, about 2.3 times the verifier alone, because the signature is 60 felts against 2 and the account has its own validation work.
 
 **Cost per 10 USDC swap by mode** (`docs/devnet-sweep.md`, `results/sweep-summary.csv`):
+
+![L2 gas per policed swap by mode](docs/img/cost-per-swap.png)
 
 | Mode | Batch size | L2 gas per swap | One-time L2 gas | Exposed to a classical-key break |
 | --- | ---: | ---: | ---: | --- |
@@ -63,6 +132,26 @@ Mode B is cheaper than Mode A from a batch of 4, cheaper than the session key fr
 The day also shows a cost lesson. The strategy proposes one swap per tick, each over `theta`, so every batch held one intent and every swap needed an owner approval: 75.2M L2 gas per swap. Sizing swaps at or below `theta` and batching across ticks would move it toward the Mode B figures above.
 
 **Tests.** 57 snforge tests (one per conformance scenario, plus access control, replay, Mode B, Mode C and shared test vectors with the Python agent) and 38 Python unit tests for the agent. Checks were also removed on purpose (`c_tx`, `theta`, the Merkle proof, the session cap) to confirm the matching tests fail; see `docs/mutation-checks.md`.
+
+## What a product on top could look like
+
+Concept mockups with sample data, made to show how an owner would use this. This repository has no frontend yet: these are design mockups, not screenshots of running software.
+
+**Swap.** The agent's limits are checked as the amount is typed: green fits, blue needs the owner's approval, orange is refused.
+
+![Swap screen mockup](docs/img/ui-swap.png)
+
+**Activity.** Every attempt in plain words, with the rule that let it through or stopped it, and a pending approval at the top.
+
+![Activity screen mockup](docs/img/ui-activity.png)
+
+**Agent limits.** The eight fields as settings, with the three signing modes as Maximum (A), Balanced (B) and Fast (C), and what each leaves exposed.
+
+<p align="center"><img src="docs/img/ui-limits.png" alt="Agent limits screen mockup" width="820"></p>
+
+**Approving on a phone.** A swap over the approval threshold waits for the owner's Falcon-signed yes.
+
+<p align="center"><img src="docs/img/ui-approve-phone.png" alt="Phone approval screen mockup" width="300"></p>
 
 ## Threat model
 
@@ -112,7 +201,7 @@ contracts/   Cairo: MockToken, MiniAMM, EnvelopeRegistry, Settlement, Merkle hel
 agent/       Python: strategy, envelope pre-check, Merkle batcher, solver, unit tests
 scripts/     devnet drivers and the Poseidon helper
 results/     raw JSON and CSV from the runs
-docs/        toolchain, gas and run write-ups
+docs/        toolchain, gas and run write-ups; img/ holds the chart and mockups
 ```
 
 ## Built on
