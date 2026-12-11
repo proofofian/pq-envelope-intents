@@ -7,6 +7,13 @@
 //! Only the envelope's owner writes it. The ledger (spent in the current period and the period
 //! index it belongs to) is written only by the Settlement contract the owner linked, once. It
 //! lives here on chain, so restarting the agent cannot reset it.
+//!
+//! Mode C sessions also live here: the owner may name one classical session account per
+//! agent, live for at most one hour, with its own spend cap (at most c_cum). Only Settlement
+//! adds to a session's spend.
+
+/// The longest a Mode C session may live, in seconds.
+pub const MAX_SESSION_SECS: u64 = 3600;
 
 /// Period index of `now`. period_secs = 0 is a lifetime budget: always period 0.
 pub fn period_index(period_secs: u64, anchor: u64, now: u64) -> u64 {
@@ -23,8 +30,8 @@ pub mod EnvelopeRegistry {
     use starknet::storage::{Map, StorageMapReadAccess, StorageMapWriteAccess};
     use starknet::{ContractAddress, get_block_timestamp, get_caller_address};
     use crate::interfaces::IEnvelopeRegistry;
-    use crate::types::EnvelopeParams;
-    use super::period_index;
+    use crate::types::{EnvelopeParams, Session};
+    use super::{MAX_SESSION_SECS, period_index};
 
     #[storage]
     struct Storage {
@@ -41,6 +48,9 @@ pub mod EnvelopeRegistry {
         // Ledger
         ledger_period: Map<ContractAddress, u64>,
         ledger_spent: Map<ContractAddress, u256>,
+        // Mode C: agent -> session, and session account -> agent it acts for.
+        sessions: Map<ContractAddress, Session>,
+        session_agents: Map<ContractAddress, ContractAddress>,
     }
 
     #[event]
@@ -52,6 +62,34 @@ pub mod EnvelopeRegistry {
         SubstituteSet: SubstituteSet,
         SettlementSet: SettlementSet,
         SpendRecorded: SpendRecorded,
+        SessionSet: SessionSet,
+        SessionRevoked: SessionRevoked,
+        SessionSpendRecorded: SessionSpendRecorded,
+    }
+
+    #[derive(Drop, starknet::Event)]
+    pub struct SessionSet {
+        #[key]
+        pub agent: ContractAddress,
+        pub session_account: ContractAddress,
+        pub expires_at: u64,
+        pub cap: u256,
+    }
+
+    #[derive(Drop, starknet::Event)]
+    pub struct SessionRevoked {
+        #[key]
+        pub agent: ContractAddress,
+        pub session_account: ContractAddress,
+    }
+
+    #[derive(Drop, starknet::Event)]
+    pub struct SessionSpendRecorded {
+        #[key]
+        pub agent: ContractAddress,
+        pub session_account: ContractAddress,
+        pub value: u256,
+        pub spent: u256,
     }
 
     #[derive(Drop, starknet::Event)]
@@ -240,6 +278,117 @@ pub mod EnvelopeRegistry {
 
         fn get_ledger(self: @ContractState, agent: ContractAddress) -> (u64, u256) {
             (self.ledger_period.read(agent), self.ledger_spent.read(agent))
+        }
+
+        /// Names `session_account` as the agent's Mode C session, replacing any previous one
+        /// and starting its spend at 0.
+        fn set_session(
+            ref self: ContractState,
+            agent: ContractAddress,
+            session_account: ContractAddress,
+            expires_at: u64,
+            session_cap: u256,
+        ) {
+            self._assert_owner(agent);
+            assert(!session_account.is_zero(), 'C: zero session');
+            assert(session_account != agent, 'C: session is agent');
+            let now = get_block_timestamp();
+            assert(expires_at > now, 'C: expires_at past');
+            assert(expires_at <= now + MAX_SESSION_SECS, 'C: session too long');
+            assert(session_cap <= self.params.read(agent).c_cum, 'C: cap above c_cum');
+            // A session account acts for one agent at a time. Another agent's live session
+            // blocks it; a stale mapping (expired or replaced) does not.
+            let other = self.session_agents.read(session_account);
+            if !other.is_zero() && other != agent {
+                let s = self.sessions.read(other);
+                assert(!(s.account == session_account && now <= s.expires_at), 'C: session in use');
+            }
+            let old = self.sessions.read(agent);
+            if !old.account.is_zero() && self.session_agents.read(old.account) == agent {
+                self.session_agents.write(old.account, Zero::zero());
+            }
+            self
+                .sessions
+                .write(
+                    agent, Session { account: session_account, expires_at, cap: session_cap, spent: 0 },
+                );
+            self.session_agents.write(session_account, agent);
+            self.emit(SessionSet { agent, session_account, expires_at, cap: session_cap });
+        }
+
+        fn revoke_session(ref self: ContractState, agent: ContractAddress) {
+            self._assert_owner(agent);
+            let old = self.sessions.read(agent);
+            if !old.account.is_zero() && self.session_agents.read(old.account) == agent {
+                self.session_agents.write(old.account, Zero::zero());
+            }
+            self
+                .sessions
+                .write(
+                    agent,
+                    Session { account: Zero::zero(), expires_at: 0, cap: 0, spent: 0 },
+                );
+            self.emit(SessionRevoked { agent, session_account: old.account });
+        }
+
+        fn record_session_spend(
+            ref self: ContractState,
+            agent: ContractAddress,
+            session_account: ContractAddress,
+            value: u256,
+        ) {
+            let settlement = self.settlements.read(agent);
+            assert(
+                !settlement.is_zero() && get_caller_address() == settlement, 'not settlement',
+            );
+            let mut s = self.sessions.read(agent);
+            assert(!s.account.is_zero() && s.account == session_account, 'C: no session');
+            assert(get_block_timestamp() <= s.expires_at, 'C: expired');
+            // Defence in depth: Settlement checks this first with the same reason.
+            assert(s.spent + value <= s.cap, 'C: session cap');
+            s.spent += value;
+            self.sessions.write(agent, s);
+            self.emit(SessionSpendRecorded { agent, session_account, value, spent: s.spent });
+        }
+
+        fn get_session(self: @ContractState, agent: ContractAddress) -> Session {
+            self.sessions.read(agent)
+        }
+
+        fn get_session_agent(
+            self: @ContractState, session_account: ContractAddress,
+        ) -> ContractAddress {
+            self.session_agents.read(session_account)
+        }
+
+        /// What a classical session key could still move for this agent right now: 0 with no
+        /// live session, else min(session_cap - session spent, c_cum - spent this period).
+        /// Mode A and Mode B expose 0: in them nothing classical can authorize a swap, only the
+        /// agent's Falcon-512 account (directly, or by signing a Merkle root).
+        fn quantum_exposure(self: @ContractState, agent: ContractAddress) -> u256 {
+            let s = self.sessions.read(agent);
+            let now = get_block_timestamp();
+            if s.account.is_zero() || now > s.expires_at
+                || self.session_agents.read(s.account) != agent {
+                return 0;
+            }
+            let session_left = if s.cap > s.spent {
+                s.cap - s.spent
+            } else {
+                0
+            };
+            let params = self.params.read(agent);
+            let spent = self._spent_in(agent, period_index(params.period_secs, params.anchor, now));
+            let period_left = if params.c_cum > spent {
+                params.c_cum - spent
+            } else {
+                0
+            };
+            if session_left < period_left {
+                session_left
+            } else {
+                period_left
+            }
         }
     }
 

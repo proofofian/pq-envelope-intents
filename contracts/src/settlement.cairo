@@ -1,9 +1,20 @@
 //! Settlement: the owner's vault, and the only place an agent's swap executes.
 //!
-//! The owner deposits and withdraws; the agent never holds funds. In Mode A the agent's own
-//! account is a Falcon-512 account, so its transactions are already Falcon-signed and validated
-//! by the protocol; this contract checks only WHO calls (the envelope's agent, or the owner) and
-//! WHAT the swap does (the envelope rules), in this order:
+//! The owner deposits and withdraws; the agent never holds funds. An intent reaches this
+//! contract in one of three ways:
+//!
+//! - Mode A: the agent's own account (a Falcon-512 account) calls `submit_intent`. The protocol
+//!   has already verified its Falcon signature; this contract checks WHO calls and WHAT the swap
+//!   does.
+//! - Mode B: the agent's Falcon-512 account signs one Merkle root over N intents. Anyone may
+//!   `register_root` (the signature is checked once, through the agent account's SNIP-6
+//!   `is_valid_signature`) and then `submit_from_root` / `submit_batch` intents with proofs.
+//!   Each leaf can be used once.
+//! - Mode C: the agent's current session account (a classical account named by the owner, for
+//!   at most one hour, with its own spend cap) calls `submit_intent` on the agent's behalf.
+//!
+//! Every intent, in every mode, passes the same envelope checks in this order, against the same
+//! per-agent ledger:
 //!
 //!   W      valid_from <= now <= valid_until; now <= deadline <= now + max_deadline_secs
 //!   A      min_out > 0; min_out >= quote * (10000 - max_slippage_bps) / 10000, quote from the
@@ -14,7 +25,7 @@
 //!   c_cum  spent this period + value <= c_cum
 //!   theta  value > theta: store as pending for the owner instead of swapping
 //!
-//! One Settlement serves one owner; it accepts intents from any agent whose envelope belongs to
+//! One Settlement serves one owner; it accepts intents for any agent whose envelope belongs to
 //! that owner and links this contract as its settlement.
 
 #[starknet::contract]
@@ -24,14 +35,19 @@ pub mod Settlement {
         Map, StorageMapReadAccess, StorageMapWriteAccess, StoragePointerReadAccess,
         StoragePointerWriteAccess,
     };
-    use starknet::{ContractAddress, get_block_timestamp, get_caller_address, get_contract_address};
+    use starknet::{
+        ContractAddress, get_block_timestamp, get_caller_address, get_contract_address,
+        get_tx_info,
+    };
     use crate::interfaces::{
         IERC20Dispatcher, IERC20DispatcherTrait, IEnvelopeRegistryDispatcher,
-        IEnvelopeRegistryDispatcherTrait, IMiniAMMDispatcher, IMiniAMMDispatcherTrait, ISettlement,
+        IEnvelopeRegistryDispatcherTrait, IMiniAMMDispatcher, IMiniAMMDispatcherTrait,
+        ISRC6SignatureDispatcher, ISRC6SignatureDispatcherTrait, ISettlement,
     };
+    use crate::merkle::{leaf_hash, root_from_proof, root_message_hash, tree_depth};
     use crate::types::{
-        EnvelopeParams, Intent, PENDING_EXECUTED, PENDING_OPEN, PENDING_REJECTED, PendingIntent,
-        SubmitOutcome,
+        BatchItem, EnvelopeParams, Intent, PENDING_EXECUTED, PENDING_OPEN, PENDING_REJECTED,
+        PendingIntent, RootInfo, SubmitOutcome,
     };
 
     #[storage]
@@ -41,6 +57,9 @@ pub mod Settlement {
         nonces: Map<ContractAddress, u64>,
         pending: Map<u64, PendingIntent>,
         pending_count: u64,
+        // Mode B: (agent, root) -> registration, and leaf hash -> used.
+        roots: Map<(ContractAddress, felt252), RootInfo>,
+        used_leaves: Map<felt252, bool>,
     }
 
     #[event]
@@ -51,6 +70,8 @@ pub mod Settlement {
         IntentExecuted: IntentExecuted,
         IntentPending: IntentPending,
         PendingRejected: PendingRejected,
+        RootRegistered: RootRegistered,
+        LeafUsed: LeafUsed,
     }
 
     #[derive(Drop, starknet::Event)]
@@ -99,6 +120,27 @@ pub mod Settlement {
         pub id: u64,
     }
 
+    #[derive(Drop, starknet::Event)]
+    pub struct RootRegistered {
+        #[key]
+        pub agent: ContractAddress,
+        pub root: felt252,
+        pub leaf_count: u64,
+        pub expiry: u64,
+        pub message_hash: felt252,
+    }
+
+    #[derive(Drop, starknet::Event)]
+    pub struct LeafUsed {
+        #[key]
+        pub agent: ContractAddress,
+        pub root: felt252,
+        pub index: u64,
+        pub leaf: felt252,
+        /// 0 if the intent executed; else the pending id it was stored under.
+        pub pending_id: u64,
+    }
+
     #[constructor]
     fn constructor(ref self: ContractState, owner: ContractAddress, registry: ContractAddress) {
         assert(!owner.is_zero(), 'settlement: owner');
@@ -122,29 +164,53 @@ pub mod Settlement {
             self.emit(Withdrawn { token, amount });
         }
 
+        /// Mode A (the caller is the agent) or Mode C (the caller is the agent's session).
         fn submit_intent(ref self: ContractState, intent: Intent) -> SubmitOutcome {
-            let agent = get_caller_address();
+            let caller = get_caller_address();
             let registry = self._registry();
+
+            // Who is this for? The caller itself if it is one of this owner's agents (Mode A),
+            // otherwise the agent whose current session account it is (Mode C).
+            let mut agent = caller;
+            let mut session_account: ContractAddress = Zero::zero();
+            if registry.get_owner(caller) != self.owner.read() {
+                let for_agent = registry.get_session_agent(caller);
+                assert(!for_agent.is_zero(), 'not agent');
+                assert(registry.get_session(for_agent).account == caller, 'not agent');
+                agent = for_agent;
+                session_account = caller;
+            }
+            let is_session = !session_account.is_zero();
             self._assert_agent_linked(registry, agent);
+            if is_session {
+                let session = registry.get_session(agent);
+                assert(get_block_timestamp() <= session.expires_at, 'C: expired');
+            }
 
             let nonce = self.nonces.read(agent);
             assert(intent.nonce == nonce, 'nonce');
 
             let params = registry.get_envelope(agent);
             let value = self._check(registry, agent, @params, intent);
+            if is_session {
+                let session = registry.get_session(agent);
+                assert(session.spent + value <= session.cap, 'C: session cap');
+            }
 
             // The nonce is consumed whether the intent executes now or waits for the owner.
             self.nonces.write(agent, nonce + 1);
 
             if value > params.theta {
-                let id = self.pending_count.read() + 1;
-                self.pending_count.write(id);
-                self.pending.write(id, PendingIntent { agent, intent, value, status: PENDING_OPEN });
-                self.emit(IntentPending { agent, id, nonce, intent, value });
+                // A session's pending intent does not count toward its spend: only the
+                // owner's approval can execute it.
+                let id = self._store_pending(agent, intent, value);
                 return SubmitOutcome { executed: false, amount_out: 0, value, pending_id: id };
             }
 
             let amount_out = self._execute(registry, agent, intent, value, 0);
+            if is_session {
+                registry.record_session_spend(agent, session_account, value);
+            }
             SubmitOutcome { executed: true, amount_out, value, pending_id: 0 }
         }
 
@@ -193,6 +259,75 @@ pub mod Settlement {
         fn pending_count(self: @ContractState) -> u64 {
             self.pending_count.read()
         }
+
+        /// Mode B. Callable by anyone (typically a solver). The Falcon-512 check happens once,
+        /// here, inside the agent's own account: this contract never verifies Falcon itself.
+        fn register_root(
+            ref self: ContractState,
+            agent: ContractAddress,
+            root: felt252,
+            leaf_count: u64,
+            expiry: u64,
+            signature: Array<felt252>,
+        ) {
+            let registry = self._registry();
+            self._assert_agent_linked(registry, agent);
+            assert(leaf_count > 0, 'B: index');
+            let now = get_block_timestamp();
+            assert(expiry > now, 'B: expired');
+            let params = registry.get_envelope(agent);
+            assert(expiry <= now + params.max_deadline_secs, 'B: expiry too far');
+
+            let message_hash = root_message_hash(
+                get_tx_info().unbox().chain_id, get_contract_address(), agent, root, leaf_count,
+                expiry,
+            );
+            let result = ISRC6SignatureDispatcher { contract_address: agent }
+                .is_valid_signature(message_hash, signature);
+            assert(result == starknet::VALIDATED, 'B: signature');
+
+            self.roots.write((agent, root), RootInfo { leaf_count, expiry });
+            self.emit(RootRegistered { agent, root, leaf_count, expiry, message_hash });
+        }
+
+        /// Mode B. Callable by anyone. The intent must prove it is leaf `index` of a registered,
+        /// unexpired root for `agent`, unused so far; then it passes the Mode A envelope checks.
+        fn submit_from_root(
+            ref self: ContractState,
+            agent: ContractAddress,
+            root: felt252,
+            index: u64,
+            intent: Intent,
+            proof: Span<felt252>,
+        ) -> SubmitOutcome {
+            let registry = self._registry();
+            self._submit_leaf(registry, agent, root, index, intent, proof)
+        }
+
+        /// Mode B, many leaves in one transaction. If any item fails a check the whole
+        /// transaction reverts. A solver should simulate first and leave out failing items:
+        /// it can, because each item proves itself against the signed root independently.
+        fn submit_batch(
+            ref self: ContractState, agent: ContractAddress, root: felt252, items: Array<BatchItem>,
+        ) -> Array<SubmitOutcome> {
+            let registry = self._registry();
+            let mut outcomes = array![];
+            for item in items {
+                outcomes
+                    .append(
+                        self._submit_leaf(registry, agent, root, item.index, item.intent, item.proof),
+                    );
+            }
+            outcomes
+        }
+
+        fn get_root(self: @ContractState, agent: ContractAddress, root: felt252) -> RootInfo {
+            self.roots.read((agent, root))
+        }
+
+        fn is_leaf_used(self: @ContractState, leaf: felt252) -> bool {
+            self.used_leaves.read(leaf)
+        }
     }
 
     #[generate_trait]
@@ -207,8 +342,8 @@ pub mod Settlement {
             owner
         }
 
-        /// The caller must be an agent whose envelope this vault's owner wrote, and whose
-        /// ledger this contract writes.
+        /// The agent's envelope must be written by this vault's owner, and must name this
+        /// contract as the writer of its ledger.
         fn _assert_agent_linked(
             self: @ContractState, registry: IEnvelopeRegistryDispatcher, agent: ContractAddress,
         ) {
@@ -216,6 +351,46 @@ pub mod Settlement {
             assert(
                 registry.get_settlement(agent) == get_contract_address(), 'settlement: not linked',
             );
+        }
+
+        /// Mode B leaf checks, then the shared envelope checks, then execute or store pending.
+        /// The leaf is marked used either way.
+        fn _submit_leaf(
+            ref self: ContractState,
+            registry: IEnvelopeRegistryDispatcher,
+            agent: ContractAddress,
+            root: felt252,
+            index: u64,
+            intent: Intent,
+            proof: Span<felt252>,
+        ) -> SubmitOutcome {
+            self._assert_agent_linked(registry, agent);
+            let info = self.roots.read((agent, root));
+            assert(info.leaf_count > 0, 'B: not registered');
+            assert(get_block_timestamp() <= info.expiry, 'B: expired');
+            assert(index < info.leaf_count, 'B: index');
+            let leaf = leaf_hash(
+                get_tx_info().unbox().chain_id, get_contract_address(), agent, index, @intent,
+            );
+            assert(!self.used_leaves.read(leaf), 'B: used');
+            assert(
+                proof.len() == tree_depth(info.leaf_count)
+                    && root_from_proof(leaf, index, proof) == root,
+                'B: proof',
+            );
+
+            let params = registry.get_envelope(agent);
+            let value = self._check(registry, agent, @params, intent);
+            self.used_leaves.write(leaf, true);
+
+            if value > params.theta {
+                let id = self._store_pending(agent, intent, value);
+                self.emit(LeafUsed { agent, root, index, leaf, pending_id: id });
+                return SubmitOutcome { executed: false, amount_out: 0, value, pending_id: id };
+            }
+            let amount_out = self._execute(registry, agent, intent, value, 0);
+            self.emit(LeafUsed { agent, root, index, leaf, pending_id: 0 });
+            SubmitOutcome { executed: true, amount_out, value, pending_id: 0 }
         }
 
         /// Runs every envelope check except theta, in the documented order, and returns the
@@ -287,6 +462,16 @@ pub mod Settlement {
             assert(value <= *params.c_tx, 'c_tx');
             assert(registry.spent_in_current_period(agent) + value <= *params.c_cum, 'c_cum');
             value
+        }
+
+        fn _store_pending(
+            ref self: ContractState, agent: ContractAddress, intent: Intent, value: u256,
+        ) -> u64 {
+            let id = self.pending_count.read() + 1;
+            self.pending_count.write(id);
+            self.pending.write(id, PendingIntent { agent, intent, value, status: PENDING_OPEN });
+            self.emit(IntentPending { agent, id, nonce: intent.nonce, intent, value });
+            id
         }
 
         fn _execute(

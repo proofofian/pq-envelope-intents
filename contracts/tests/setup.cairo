@@ -166,17 +166,7 @@ pub fn setup() -> Ctx {
     };
 
     // The owner writes the envelope.
-    let reg = IEnvelopeRegistryDispatcher { contract_address: registry };
-    // Exactly the 8 owner calls below; a leftover cheat would leak into Settlement's calls.
-    cheat_caller_address(registry, owner(), CheatSpan::TargetCalls(8));
-    reg.set_envelope(agent(), default_params(usdc));
-    reg.set_pool(agent(), eth_pool, true);
-    reg.set_pool(agent(), strk_pool, true);
-    reg.set_token(agent(), usdc, true);
-    reg.set_token(agent(), eth, true);
-    reg.set_token(agent(), strk, true);
-    reg.set_substitute(agent(), eth_pool, backup_pool);
-    reg.set_settlement(agent(), settlement);
+    add_agent(@ctx, agent());
 
     // The owner funds the vault.
     let s = ISettlementDispatcher { contract_address: settlement };
@@ -192,6 +182,35 @@ pub fn setup() -> Ctx {
 
     set_time(@ctx, T0);
     ctx
+}
+
+/// The owner writes the standard envelope for `agent_addr` and links the Settlement.
+pub fn add_agent(ctx: @Ctx, agent_addr: ContractAddress) {
+    let reg = IEnvelopeRegistryDispatcher { contract_address: *ctx.registry };
+    // Exactly the 8 owner calls below; a leftover cheat would leak into Settlement's calls.
+    cheat_caller_address(*ctx.registry, owner(), CheatSpan::TargetCalls(8));
+    reg.set_envelope(agent_addr, default_params(*ctx.usdc));
+    reg.set_pool(agent_addr, *ctx.eth_pool, true);
+    reg.set_pool(agent_addr, *ctx.strk_pool, true);
+    reg.set_token(agent_addr, *ctx.usdc, true);
+    reg.set_token(agent_addr, *ctx.eth, true);
+    reg.set_token(agent_addr, *ctx.strk, true);
+    reg.set_substitute(agent_addr, *ctx.eth_pool, *ctx.backup_pool);
+    reg.set_settlement(agent_addr, *ctx.settlement);
+}
+
+/// A USDC -> ETH buy on the allowed pool for any agent, with min_out at the slippage floor
+/// and the given nonce (ignored in Mode B).
+pub fn buy_eth_with_nonce(ctx: @Ctx, usdc_amount: u256, now: u64, nonce: u64) -> Intent {
+    Intent {
+        pool: *ctx.eth_pool,
+        token_in: *ctx.usdc,
+        token_out: *ctx.eth,
+        amount_in: usdc_amount,
+        min_out: slippage_floor(quote(*ctx.eth_pool, *ctx.usdc, usdc_amount)),
+        deadline: now + 300,
+        nonce,
+    }
 }
 
 /// Sets block_timestamp for every contract that reads it.

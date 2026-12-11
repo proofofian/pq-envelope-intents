@@ -1,7 +1,16 @@
 //! Contract interfaces.
 
 use starknet::ContractAddress;
-use crate::types::{EnvelopeParams, Intent, PendingIntent, SubmitOutcome};
+use crate::types::{
+    BatchItem, EnvelopeParams, Intent, PendingIntent, RootInfo, Session, SubmitOutcome,
+};
+
+/// SNIP-6 signature check, as exposed by the pq-accounts account contracts. A valid signature
+/// returns `starknet::VALIDATED` ('VALID'); an invalid one returns 0.
+#[starknet::interface]
+pub trait ISRC6Signature<TState> {
+    fn is_valid_signature(self: @TState, hash: felt252, signature: Array<felt252>) -> felt252;
+}
 
 #[starknet::interface]
 pub trait IERC20<TState> {
@@ -68,6 +77,25 @@ pub trait IEnvelopeRegistry<TState> {
     fn spent_in_current_period(self: @TState, agent: ContractAddress) -> u256;
     /// The raw stored ledger: (period index, spent in that period).
     fn get_ledger(self: @TState, agent: ContractAddress) -> (u64, u256);
+
+    // Mode C sessions. Owner-only writers.
+    fn set_session(
+        ref self: TState,
+        agent: ContractAddress,
+        session_account: ContractAddress,
+        expires_at: u64,
+        session_cap: u256,
+    );
+    fn revoke_session(ref self: TState, agent: ContractAddress);
+    // Settlement-only session spend writer.
+    fn record_session_spend(
+        ref self: TState, agent: ContractAddress, session_account: ContractAddress, value: u256,
+    );
+    fn get_session(self: @TState, agent: ContractAddress) -> Session;
+    /// The agent a session account currently acts for, or zero.
+    fn get_session_agent(self: @TState, session_account: ContractAddress) -> ContractAddress;
+    /// What a classical session key could still move for this agent right now.
+    fn quantum_exposure(self: @TState, agent: ContractAddress) -> u256;
 }
 
 #[starknet::interface]
@@ -82,4 +110,27 @@ pub trait ISettlement<TState> {
     fn get_nonce(self: @TState, agent: ContractAddress) -> u64;
     fn get_pending(self: @TState, id: u64) -> PendingIntent;
     fn pending_count(self: @TState) -> u64;
+
+    // Mode B: Falcon-signed Merkle batches. Callable by anyone.
+    fn register_root(
+        ref self: TState,
+        agent: ContractAddress,
+        root: felt252,
+        leaf_count: u64,
+        expiry: u64,
+        signature: Array<felt252>,
+    );
+    fn submit_from_root(
+        ref self: TState,
+        agent: ContractAddress,
+        root: felt252,
+        index: u64,
+        intent: Intent,
+        proof: Span<felt252>,
+    ) -> SubmitOutcome;
+    fn submit_batch(
+        ref self: TState, agent: ContractAddress, root: felt252, items: Array<BatchItem>,
+    ) -> Array<SubmitOutcome>;
+    fn get_root(self: @TState, agent: ContractAddress, root: felt252) -> RootInfo;
+    fn is_leaf_used(self: @TState, leaf: felt252) -> bool;
 }

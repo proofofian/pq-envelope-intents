@@ -54,6 +54,33 @@ pub struct PendingIntent {
     pub status: u8,
 }
 
+/// Mode C: a classical session account allowed to submit intents for an agent.
+/// Live while account is non-zero and now <= expires_at (the last valid timestamp, like an
+/// intent's deadline). `spent` counts executed swaps since the session was set.
+#[derive(Copy, Drop, Serde, starknet::Store, PartialEq, Debug)]
+pub struct Session {
+    pub account: ContractAddress,
+    pub expires_at: u64,
+    pub cap: u256,
+    pub spent: u256,
+}
+
+/// Mode B: a registered root. leaf_count = 0 means not registered. Usable while
+/// now <= expiry.
+#[derive(Copy, Drop, Serde, starknet::Store, PartialEq, Debug)]
+pub struct RootInfo {
+    pub leaf_count: u64,
+    pub expiry: u64,
+}
+
+/// Mode B: one intent of a signed root, with its index and Merkle proof.
+#[derive(Copy, Drop, Serde, PartialEq, Debug)]
+pub struct BatchItem {
+    pub index: u64,
+    pub intent: Intent,
+    pub proof: Span<felt252>,
+}
+
 /// What `submit_intent` did: executed now (amount_out set) or stored as pending (pending_id set).
 #[derive(Copy, Drop, Serde, PartialEq, Debug)]
 pub struct SubmitOutcome {
