@@ -1,0 +1,755 @@
+{
+  "ok": true,
+  "started_utc": "2026-12-11T20:07:59Z",
+  "rpc": "http://127.0.0.1:5050/rpc",
+  "chain_id": "SN_SEPOLIA",
+  "versions": {
+    "starknet-devnet": "starknet-devnet 0.9.0",
+    "scarb": "scarb 2.18.0 (e6144df0f 2026-04-21)",
+    "snforge": "snforge 0.59.0",
+    "sncast": "sncast 0.59.0",
+    "node": "v20.19.0",
+    "python": "3.14.4",
+    "cairo-pq-verifiers commit": "bece5c07eeea5784e570c01108ec000d2d04ae40",
+    "falcon.py commit": "5145a818c9512b4a443507d3375e75dae3076af6",
+    "devnet spec version": "0.10.2"
+  },
+  "accounts": {
+    "funder": {
+      "scheme": "devnet predeployed (OZ, ECDSA)",
+      "address": "0x64b48806902a367c8598f4f95c305e8c1a1acba5f082d294a43793113115691"
+    },
+    "owner": {
+      "scheme": "falcon-512-poseidon",
+      "contract": "Falcon512PoseidonAccount",
+      "class_hash": "0x5a8ce500eb2c7c44a023d7bcfb624719244e90d82b8f4b7ceff6483697819f9",
+      "address": "0x6c35098c6150dfcfb1e4be594f4fe09e563d6ece70fb0ba95db35d317395809",
+      "key_file": "keys/owner.json",
+      "deploy": {
+        "transactionHash": "0x5ccdc50b83f90e5531a9c14f669a147c424da3b2f57afbc4a4fa62915840aad",
+        "l2Gas": "45240800",
+        "feeFri": "45243840000000000"
+      },
+      "quickstart_transfer": {
+        "transactionHash": "0x3e6bec7c394a94ede7f37f1e0c7ffe994c4ffd89ac716223cd92833516f59ab",
+        "l2Gas": "31144000",
+        "feeFri": "31144192000000000"
+      }
+    },
+    "agent": {
+      "scheme": "falcon-512-poseidon",
+      "contract": "Falcon512PoseidonAccount",
+      "class_hash": "0x5a8ce500eb2c7c44a023d7bcfb624719244e90d82b8f4b7ceff6483697819f9",
+      "address": "0x34503636986cc30d98f31d27b2fa252a677f7d771c30fcfdccf6f31dc246072",
+      "key_file": "keys/agent.json",
+      "deploy": {
+        "transactionHash": "0x6a6091ee380f8f55ab4104fdc9f4ad14bb3d4844fba8d095d1c8e9c4364059f",
+        "l2Gas": "45280800",
+        "feeFri": "45283840000000000"
+      },
+      "quickstart_transfer": {
+        "transactionHash": "0x367dcbe519a689fcf05b0e14e0dec08a46b2f185fc5d50e53f996a02b9b327b",
+        "l2Gas": "31104000",
+        "feeFri": "31104192000000000"
+      }
+    },
+    "session": {
+      "scheme": "ecdsa-stark",
+      "contract": "EcdsaStarkAccount",
+      "class_hash": "0x31a9bfeee91378741cbf47a41a4328780e6f0aa9f8ba8e8f2d323119ef5895b",
+      "address": "0x2226262e908986e4208e2d2a188171a422c9b0ce425eef61c1fea15bc884745",
+      "key_file": null,
+      "deploy": {
+        "transactionHash": "0x7c187784650a9047c38b8c01853ba75205cb5d4f73fde33dcb98beddf713172",
+        "l2Gas": "1097360",
+        "feeFri": "1097616000000000"
+      }
+    },
+    "solver": {
+      "scheme": "ecdsa-stark",
+      "contract": "EcdsaStarkAccount",
+      "class_hash": "0x31a9bfeee91378741cbf47a41a4328780e6f0aa9f8ba8e8f2d323119ef5895b",
+      "address": "0x52c875c1be4cd34f5350686d9e64f8b0bb882bd2d890cb7cdbb1958d78c33d5",
+      "key_file": null,
+      "deploy": {
+        "transactionHash": "0x47c896d956eedb37f39f981c999f3fecde25945c50c951c17b4b450e6abc436",
+        "l2Gas": "1097360",
+        "feeFri": "1097616000000000"
+      }
+    }
+  },
+  "contracts": {
+    "USDC": "0x07fcc6f91b96e68cc7359111bb37ef787be1247d7d5b869806aa8b1b59adbd56",
+    "ETH": "0x077a833a8b6221f9b74adf94a86b77a9df036087024b06f6c616b11cca00b573",
+    "pool ETH/USDC": "0x024c319fd73ef9650dd0f4a7e767d9c0ef21dd4a80dd74aa41d80e7003dead97",
+    "EnvelopeRegistry": "0x051c27b376e7a0ad01aee5b3ddcb55cf415d60aacffd0e6318bf3edb1dd6d252",
+    "Settlement": "0x04ad7d72bad71891a00454f538019384f2aa96d9877ccf958419678ed5c26da7",
+    "class_hashes": {
+      "MockToken": "0x0093d02c19a0658204500a35857d74e6a9c9e74a17c336e75e8fd14c1fee77ea",
+      "MiniAMM": "0x002bebf6842deafc612174b3227703b564d3f899d9feb5940400f53f809e4d41",
+      "EnvelopeRegistry": "0x02d405d13bbd339a4109df5bcbe4f1205032393b1cd8b056955bca28939cbb55",
+      "Settlement": "0x00683f07770f4df04d32461175403e3c1cc134213aa8b8771e39d18f3cfcadb7"
+    }
+  },
+  "swap_usdc": 10.0,
+  "session": {
+    "cap_usdc": 500.0,
+    "secs": 3600
+  },
+  "falcon_register_root_checks": [
+    {
+      "n": 4,
+      "tx": "0x79eec879bee41d6876cd295bffba091a4d78b2977aec5cf4f4093af22e52adc",
+      "status": "SUCCEEDED",
+      "registered": true
+    },
+    {
+      "n": 1,
+      "tx": "0x2dc494df13e6054054cdda8041fd45467d4095925d2eb8feef541b0af80063f",
+      "status": "SUCCEEDED",
+      "registered": true
+    },
+    {
+      "n": 4,
+      "tx": "0x72e8be513a67067b858662e1680236f963464d6103bc348775d266a1e29f2c2",
+      "status": "SUCCEEDED",
+      "registered": true
+    },
+    {
+      "n": 16,
+      "tx": "0x42413a1edb68fde85060c66b62dde0627a421bc58be177b597862735e41f88d",
+      "status": "SUCCEEDED",
+      "registered": true
+    },
+    {
+      "n": 64,
+      "tx": "0x3207eb44c628326213cf87c76275309c46cc5a23d704aeafda5175368e83870",
+      "status": "SUCCEEDED",
+      "registered": true
+    }
+  ],
+  "batch_probes": {
+    "1": [
+      {
+        "size": 1,
+        "fits": true,
+        "tx": "0x48f776e013250ca03720f6882b0433276cced300a572408a949647b7c2cd39a",
+        "l2_gas": 7242320
+      }
+    ],
+    "4": [
+      {
+        "size": 4,
+        "fits": true,
+        "tx": "0x480ba0dad5980ad5405e1f0c30b182d4ef7578f1a7295afb246492dcf0df6f2",
+        "l2_gas": 25912000
+      }
+    ],
+    "16": [
+      {
+        "size": 16,
+        "fits": true,
+        "tx": "0x5386e7f30830c580badf3623cd51f7ab32d9290806bf32b8a31081e26d86355",
+        "l2_gas": 101033600
+      }
+    ],
+    "64": [
+      {
+        "size": 64,
+        "fits": true,
+        "tx": "0x47b9ab1091307dfe14dbb76a2f7965d4b8718459acc7a8398bd29875545fd0b",
+        "l2_gas": 403251520
+      }
+    ]
+  },
+  "largest_batch_in_one_tx": {
+    "1": 1,
+    "4": 4,
+    "16": 16,
+    "64": 64
+  },
+  "quantum_exposure_usdc_units": {
+    "before_session": 0,
+    "after_set_session": 500000000,
+    "after_session_swaps": 450000000,
+    "after_mode_b_1": 450000000,
+    "after_mode_b_4": 450000000,
+    "after_mode_b_16": 450000000,
+    "after_mode_b_64": 450000000
+  },
+  "summary": [
+    {
+      "mode": "A",
+      "batch_size": 1,
+      "l2_gas_per_swap": 33839120,
+      "one_time_l2_gas": 0,
+      "exposed_usdc": 0
+    },
+    {
+      "mode": "C",
+      "batch_size": 1,
+      "l2_gas_per_swap": 8540240,
+      "one_time_l2_gas": 32882240,
+      "exposed_usdc": 500.0
+    },
+    {
+      "mode": "B",
+      "batch_size": 1,
+      "l2_gas_per_swap": 39850800,
+      "one_time_l2_gas": 32608480,
+      "exposed_usdc": 0
+    },
+    {
+      "mode": "B",
+      "batch_size": 4,
+      "l2_gas_per_swap": 14640120,
+      "one_time_l2_gas": 32648480,
+      "exposed_usdc": 0
+    },
+    {
+      "mode": "B",
+      "batch_size": 16,
+      "l2_gas_per_swap": 8352630,
+      "one_time_l2_gas": 32608480,
+      "exposed_usdc": 0
+    },
+    {
+      "mode": "B",
+      "batch_size": 64,
+      "l2_gas_per_swap": 6810938,
+      "one_time_l2_gas": 32648480,
+      "exposed_usdc": 0
+    }
+  ],
+  "analysis": {
+    "mode_a_mean": 33839120.0,
+    "mode_c_mean": 8540240.0,
+    "mode_c_set_session": 32882240,
+    "mode_b": {
+      "1": {
+        "register_root": 32608480,
+        "submit_batch_total": 7242320,
+        "batches": 1,
+        "per_swap_total": 39850800.0,
+        "root_share_per_swap": 32608480.0,
+        "submit_per_swap": 7242320.0
+      },
+      "4": {
+        "register_root": 32648480,
+        "submit_batch_total": 25912000,
+        "batches": 1,
+        "per_swap_total": 14640120.0,
+        "root_share_per_swap": 8162120.0,
+        "submit_per_swap": 6478000.0
+      },
+      "16": {
+        "register_root": 32608480,
+        "submit_batch_total": 101033600,
+        "batches": 1,
+        "per_swap_total": 8352630.0,
+        "root_share_per_swap": 2038030.0,
+        "submit_per_swap": 6314600.0
+      },
+      "64": {
+        "register_root": 32648480,
+        "submit_batch_total": 403251520,
+        "batches": 1,
+        "per_swap_total": 6810937.5,
+        "root_share_per_swap": 510132.5,
+        "submit_per_swap": 6300805.0
+      }
+    },
+    "break_even_n": 4,
+    "mode_b_64_vs_c": 0.7975112526111678,
+    "mode_b_64_minus_c": -1729302.5
+  },
+  "steps": [
+    {
+      "step": "setup: set_envelope",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x35bb1468664f123659909afbd8439da10d5839e87bdd4a802f0a769c1c43b4c",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 36233520,
+      "l1_gas": 0,
+      "l1_data_gas": 896,
+      "fee": 36234768000000000,
+      "fee_unit": "FRI",
+      "block_number": 29
+    },
+    {
+      "step": "setup: set_pool",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x2ef109e7fe8ee407d3606de6b55f4786948b7842b7118050601b5186fe8b220",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31535760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31536048000000000,
+      "fee_unit": "FRI",
+      "block_number": 30
+    },
+    {
+      "step": "setup: set_token USDC",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x2cfcff0808663a5137ca396df807b51387d035664b8361e3dca3e63d16a980",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31535760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31536048000000000,
+      "fee_unit": "FRI",
+      "block_number": 31
+    },
+    {
+      "step": "setup: set_token ETH",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x1cea3cd02994dac2cbeee6cde5932851816681c4025ae6f1d66344b23fc18e1",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31535760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31536048000000000,
+      "fee_unit": "FRI",
+      "block_number": 32
+    },
+    {
+      "step": "setup: set_settlement",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x3f7e281f6a718d1c1ce8d3da1706c8f6a6a3767ba526e3405462a832395fcae",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31525520,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31525808000000000,
+      "fee_unit": "FRI",
+      "block_number": 33
+    },
+    {
+      "step": "setup: approve USDC",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x518b79efb2dfb94b5b6dbdd319397c00e61d5345cfc94b9fd224da9ddab40ac",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31386000,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31386288000000000,
+      "fee_unit": "FRI",
+      "block_number": 34
+    },
+    {
+      "step": "setup: deposit USDC",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x6aafede12bed1e06f8b6a9b2b1e126baeda307f26f8c37ea5690ba7c65ddf45",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31816720,
+      "l1_gas": 0,
+      "l1_data_gas": 384,
+      "fee": 31817136000000000,
+      "fee_unit": "FRI",
+      "block_number": 35
+    },
+    {
+      "step": "check: register_root signed by OWNER key",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "rejected: B: signature",
+      "landed": false,
+      "tx_hash": null,
+      "execution_status": "REJECTED_AT_ESTIMATE",
+      "revert_reasons": [
+        "B: signature"
+      ],
+      "l2_gas": null,
+      "fee": 0,
+      "fee_unit": "FRI"
+    },
+    {
+      "step": "check: register_root (4 leaves)",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x79eec879bee41d6876cd295bffba091a4d78b2977aec5cf4f4093af22e52adc",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 32648480,
+      "l1_gas": 0,
+      "l1_data_gas": 320,
+      "fee": 32648864000000000,
+      "fee_unit": "FRI",
+      "block_number": 36
+    },
+    {
+      "step": "check: submit_from_root tampered leaf 1",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "rejected: B: proof",
+      "landed": false,
+      "tx_hash": null,
+      "execution_status": "REJECTED_AT_ESTIMATE",
+      "revert_reasons": [
+        "B: proof"
+      ],
+      "l2_gas": null,
+      "fee": 0,
+      "fee_unit": "FRI"
+    },
+    {
+      "step": "check: submit_from_root leaf 0",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x138c69e93d2a009375df63fb206098cc733e26816fd48e9ed13539500e78cad",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 8091440,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 8092496000000000,
+      "fee_unit": "FRI",
+      "block_number": 37
+    },
+    {
+      "step": "A: submit_intent #1",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0xf7207dd725e93df795c19c85569c9373856521000773461248402cab41ff0c",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 34192720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 34193712000000000,
+      "fee_unit": "FRI",
+      "block_number": 38
+    },
+    {
+      "step": "A: submit_intent #2",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x449e8be0be5b8e8eb98a6fe5457d5de4d019d828b3f061f9f026124b35c39d9",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 33790720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 33791680000000000,
+      "fee_unit": "FRI",
+      "block_number": 39
+    },
+    {
+      "step": "A: submit_intent #3",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x52eb39e26db4e6245b88b0a905eef698792e1e1a6e6a7cfdf22169030b2b0ff",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 33790720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 33791680000000000,
+      "fee_unit": "FRI",
+      "block_number": 40
+    },
+    {
+      "step": "A: submit_intent #4",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x7e4aa7445edd7d80f56e67641700c6822cfd00fd40454b2ee908817be95ab48",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 33630720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 33631680000000000,
+      "fee_unit": "FRI",
+      "block_number": 41
+    },
+    {
+      "step": "A: submit_intent #5",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0xfde3c77a02d4fd2f1d960b7ed508749dda48d3d7f91e21c274a5ba52fcd595",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 33790720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 33791680000000000,
+      "fee_unit": "FRI",
+      "block_number": 42
+    },
+    {
+      "step": "C: set_session (1 h, 500 USDC)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x7c78cdaa078ce5ed82145be1a8a63e6e8adb7ee9023b6080555d32ea223ed81",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 32882240,
+      "l1_gas": 0,
+      "l1_data_gas": 448,
+      "fee": 32882816000000000,
+      "fee_unit": "FRI",
+      "block_number": 43
+    },
+    {
+      "step": "C: submit_intent #1 (session)",
+      "signer": "session",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x52b065dfb5b828fb3d61ffbd6957d7cf4a4d80e264d291378f004d086323bf1",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 8861840,
+      "l1_gas": 0,
+      "l1_data_gas": 1024,
+      "fee": 8862896000000000,
+      "fee_unit": "FRI",
+      "block_number": 44
+    },
+    {
+      "step": "C: submit_intent #2 (session)",
+      "signer": "session",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x77dbaf22364d5272a0638970c02b393460ce0809dc408431d61190a3681f0f2",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 8459840,
+      "l1_gas": 0,
+      "l1_data_gas": 1024,
+      "fee": 8460864000000000,
+      "fee_unit": "FRI",
+      "block_number": 45
+    },
+    {
+      "step": "C: submit_intent #3 (session)",
+      "signer": "session",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x72a86afd44d73b85b8cdefdf29e650bd0ebdb1d51d4299dd70841cbcabcf4fa",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 8459840,
+      "l1_gas": 0,
+      "l1_data_gas": 1024,
+      "fee": 8460864000000000,
+      "fee_unit": "FRI",
+      "block_number": 46
+    },
+    {
+      "step": "C: submit_intent #4 (session)",
+      "signer": "session",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x55571a46b8bda47af7b7859e71eca47f25dc02689d04977c7d5629b64867afc",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 8459840,
+      "l1_gas": 0,
+      "l1_data_gas": 1024,
+      "fee": 8460864000000000,
+      "fee_unit": "FRI",
+      "block_number": 47
+    },
+    {
+      "step": "C: submit_intent #5 (session)",
+      "signer": "session",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x5ad0e5d8970f89bae1695bad4af64962258d0784622c13a7e572254b50c2170",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 8459840,
+      "l1_gas": 0,
+      "l1_data_gas": 1024,
+      "fee": 8460864000000000,
+      "fee_unit": "FRI",
+      "block_number": 48
+    },
+    {
+      "step": "B N=1: register_root",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x2dc494df13e6054054cdda8041fd45467d4095925d2eb8feef541b0af80063f",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 32608480,
+      "l1_gas": 0,
+      "l1_data_gas": 320,
+      "fee": 32608864000000000,
+      "fee_unit": "FRI",
+      "block_number": 49
+    },
+    {
+      "step": "B N=1: submit_batch 1 items (leaves 0-0)",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x48f776e013250ca03720f6882b0433276cced300a572408a949647b7c2cd39a",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 7242320,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 7243312000000000,
+      "fee_unit": "FRI",
+      "block_number": 50,
+      "batch_items": 1,
+      "batch_n": 1
+    },
+    {
+      "step": "B N=4: register_root",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x72e8be513a67067b858662e1680236f963464d6103bc348775d266a1e29f2c2",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 32648480,
+      "l1_gas": 0,
+      "l1_data_gas": 320,
+      "fee": 32648864000000000,
+      "fee_unit": "FRI",
+      "block_number": 51
+    },
+    {
+      "step": "B N=4: submit_batch 4 items (leaves 0-3)",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x480ba0dad5980ad5405e1f0c30b182d4ef7578f1a7295afb246492dcf0df6f2",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 25912000,
+      "l1_gas": 0,
+      "l1_data_gas": 1152,
+      "fee": 25913280000000000,
+      "fee_unit": "FRI",
+      "block_number": 52,
+      "batch_items": 4,
+      "batch_n": 4
+    },
+    {
+      "step": "B N=16: register_root",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x42413a1edb68fde85060c66b62dde0627a421bc58be177b597862735e41f88d",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 32608480,
+      "l1_gas": 0,
+      "l1_data_gas": 320,
+      "fee": 32608864000000000,
+      "fee_unit": "FRI",
+      "block_number": 53
+    },
+    {
+      "step": "B N=16: submit_batch 16 items (leaves 0-15)",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x5386e7f30830c580badf3623cd51f7ab32d9290806bf32b8a31081e26d86355",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 101033600,
+      "l1_gas": 0,
+      "l1_data_gas": 1920,
+      "fee": 101036032000000000,
+      "fee_unit": "FRI",
+      "block_number": 54,
+      "batch_items": 16,
+      "batch_n": 16
+    },
+    {
+      "step": "B N=64: register_root",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x3207eb44c628326213cf87c76275309c46cc5a23d704aeafda5175368e83870",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 32648480,
+      "l1_gas": 0,
+      "l1_data_gas": 320,
+      "fee": 32648864000000000,
+      "fee_unit": "FRI",
+      "block_number": 55
+    },
+    {
+      "step": "B N=64: submit_batch 64 items (leaves 0-63)",
+      "signer": "solver",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x47b9ab1091307dfe14dbb76a2f7965d4b8718459acc7a8398bd29875545fd0b",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 403251520,
+      "l1_gas": 0,
+      "l1_data_gas": 4992,
+      "fee": 403258560000000000,
+      "fee_unit": "FRI",
+      "block_number": 56,
+      "batch_items": 64,
+      "batch_n": 64
+    }
+  ],
+  "problems": []
+}
