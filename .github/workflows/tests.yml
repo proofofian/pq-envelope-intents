@@ -1,0 +1,53 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cairo:
+    name: cairo (snforge)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: software-mansion/setup-scarb@v1
+        with:
+          scarb-version: "2.18.0"
+          scarb-lock: contracts/Scarb.lock
+      - uses: foundry-rs/setup-snfoundry@v6
+        with:
+          starknet-foundry-version: "0.59.0"
+      - name: snforge test
+        working-directory: contracts
+        run: snforge test
+
+  agent:
+    name: agent (unittest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # The fixed-vector tests hash through scripts/poseidon.mjs, which loads starknet.js from
+      # the pq-accounts CLI directory. CI has no pq-accounts checkout, so it installs the same
+      # starknet.js version (10.0.2) into a stand-in directory and points PQ_ACCOUNTS_DIR at it.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: starknet.js for the Poseidon helper
+        run: |
+          mkdir -p "$RUNNER_TEMP/pq-accounts/cli"
+          cd "$RUNNER_TEMP/pq-accounts/cli"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund starknet@10.0.2
+      - name: unittest
+        env:
+          PQ_ACCOUNTS_DIR: ${{ runner.temp }}/pq-accounts
+        run: |
+          python -m unittest discover -s agent/tests -t . -v 2>&1 | tee unittest.log
+          # Fail if any test was skipped: the vector tests must really run against Poseidon.
+          if grep -q "skipped" unittest.log; then echo "some tests were skipped"; exit 1; fi
