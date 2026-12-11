@@ -1,0 +1,2744 @@
+{
+  "ok": true,
+  "mode": "rogue",
+  "started_utc": "2026-12-11T20:31:56Z",
+  "rpc": "http://127.0.0.1:5050/rpc",
+  "chain_id": "SN_SEPOLIA",
+  "versions": {
+    "starknet-devnet": "starknet-devnet 0.9.0",
+    "scarb": "scarb 2.18.0 (e6144df0f 2026-04-21)",
+    "snforge": "snforge 0.59.0",
+    "sncast": "sncast 0.59.0",
+    "node": "v20.19.0",
+    "python": "3.14.4",
+    "cairo-pq-verifiers commit": "bece5c07eeea5784e570c01108ec000d2d04ae40",
+    "falcon.py commit": "5145a818c9512b4a443507d3375e75dae3076af6",
+    "devnet spec version": "0.10.2"
+  },
+  "accounts": {
+    "funder": {
+      "scheme": "devnet predeployed (OZ, ECDSA)",
+      "address": "0x64b48806902a367c8598f4f95c305e8c1a1acba5f082d294a43793113115691"
+    },
+    "owner": {
+      "scheme": "falcon-512-poseidon",
+      "contract": "Falcon512PoseidonAccount",
+      "class_hash": "0x5a8ce500eb2c7c44a023d7bcfb624719244e90d82b8f4b7ceff6483697819f9",
+      "address": "0x286979c047ba953d22a286ec9755182216144312ef3f14fa2064f34a9a77421",
+      "key_file": "keys/owner.json",
+      "deploy": {
+        "transactionHash": "0x140e47067da23f95a29cd502855536649704bbc7616fc9dbee64145dcf6fd76",
+        "l2Gas": "45240800",
+        "feeFri": "45243840000000000"
+      },
+      "quickstart_transfer": {
+        "transactionHash": "0x7d7a870f044fe61590efaf3c17557ef0c1f23c2613246e31274055b5fd29210",
+        "l2Gas": "31104000",
+        "feeFri": "31104192000000000"
+      }
+    },
+    "agent": {
+      "scheme": "falcon-512-poseidon",
+      "contract": "Falcon512PoseidonAccount",
+      "class_hash": "0x5a8ce500eb2c7c44a023d7bcfb624719244e90d82b8f4b7ceff6483697819f9",
+      "address": "0x16b62f27b67a298644126eddf7953c664422446fe216baf328d8e2e9390da60",
+      "key_file": "keys/agent.json",
+      "deploy": {
+        "transactionHash": "0x51f092cfc1bed1ce4b79a710e38997dab63bb257b4ca8ecc33d6097a9ba205e",
+        "l2Gas": "45080800",
+        "feeFri": "45083840000000000"
+      },
+      "quickstart_transfer": {
+        "transactionHash": "0x38de6458dc061e6f752e8f863d598e4aabda6cfadaf1a5e20d356f6a3ef1291",
+        "l2Gas": "31144000",
+        "feeFri": "31144192000000000"
+      }
+    },
+    "solver": {
+      "scheme": "ecdsa-stark",
+      "contract": "EcdsaStarkAccount",
+      "class_hash": "0x31a9bfeee91378741cbf47a41a4328780e6f0aa9f8ba8e8f2d323119ef5895b",
+      "address": "0x54df4e6aa1836fb1f8861051df15a4d8b4f7b0ca28b951cba3cbd00609c3e3b",
+      "key_file": null,
+      "deploy": {
+        "transactionHash": "0x32f2fdb0f72f0cbee164600aea6f506baa91d7eac9260c281780be0b50772f8",
+        "l2Gas": "1097360",
+        "feeFri": "1097616000000000"
+      }
+    },
+    "noise": {
+      "scheme": "ecdsa-stark",
+      "contract": "EcdsaStarkAccount",
+      "class_hash": "0x31a9bfeee91378741cbf47a41a4328780e6f0aa9f8ba8e8f2d323119ef5895b",
+      "address": "0x1b064b8646c89b6407b3286948b7696c9d4c3a9e1f6330dd90a780c907f0e87",
+      "key_file": null,
+      "deploy": {
+        "transactionHash": "0x55874cf151b15e57a0279ddbe70f5710958776444d0e87a09baae6c478a7ce9",
+        "l2Gas": "1097360",
+        "feeFri": "1097616000000000"
+      }
+    }
+  },
+  "contracts": {
+    "USDC": "0x06c7f190d0fd819ad3fa431d3e0960e8ef204eaf5f9cd3ff8cfa82715d246c89",
+    "ETH": "0x07ed8d6a1652343f5d47eb406b4ad9662c8b71ce9df00b864d909f99cde213fc",
+    "pool ETH/USDC (allowed)": "0x0299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+    "pool2 ETH/USDC (not allowed)": "0x034ee587a88c1ba256e4a13e120d4be616831f05a553345f283f1a88071c8c49",
+    "EnvelopeRegistry": "0x0530bea9fc39983c2aaae731efcfac5012e76558a39ed1485e73c5f16f60a0e3",
+    "Settlement": "0x048acf03684c1a74562cbcc16806a09f8dccc6906e78ba58af905c6a364bf727",
+    "class_hashes": {
+      "MockToken": "0x0093d02c19a0658204500a35857d74e6a9c9e74a17c336e75e8fd14c1fee77ea",
+      "MiniAMM": "0x002bebf6842deafc612174b3227703b564d3f899d9feb5940400f53f809e4d41",
+      "EnvelopeRegistry": "0x02d405d13bbd339a4109df5bcbe4f1205032393b1cd8b056955bca28939cbb55",
+      "Settlement": "0x00683f07770f4df04d32461175403e3c1cc134213aa8b8771e39d18f3cfcadb7"
+    }
+  },
+  "config": {
+    "day_start": 1797208200,
+    "ticks": 48,
+    "tick_secs": 1800,
+    "noise_seed": 2026,
+    "noise_usdc_range": [
+      1000,
+      10000
+    ],
+    "pool_start": {
+      "eth": 100000000000000000000,
+      "usdc": 300000000000
+    },
+    "vault_start": {
+      "eth": 1000000000000000000,
+      "usdc": 5000000000
+    },
+    "strategy": {
+      "target_eth_share_pct": 50.0,
+      "band_pct": 5.0,
+      "deadline_secs": 300
+    },
+    "rogue_ticks": {
+      "10": "c_tx",
+      "20": "M: pool",
+      "30": "A: slippage"
+    }
+  },
+  "envelope": {
+    "budget_token": "USDC",
+    "c_tx": 500000000,
+    "c_cum": 2000000000,
+    "period_secs": 86400,
+    "anchor": 1797206400,
+    "theta": 400000000,
+    "max_slippage_bps": 50,
+    "max_deadline_secs": 600,
+    "valid_from": 1797206400,
+    "valid_until": 1797897599
+  },
+  "start": {
+    "chain_time": 1797208335,
+    "vault_eth": 1000000000000000000,
+    "vault_usdc": 5000000000,
+    "price_usdc_per_eth": 3000.0,
+    "eth_share_pct": 37.5,
+    "portfolio_value_usdc": 8000.0
+  },
+  "end": {
+    "chain_time": 1797292800,
+    "vault_eth": 1309643300833368956,
+    "vault_usdc": 4121551442,
+    "price_usdc_per_eth": 2600.25,
+    "eth_share_pct": 45.24,
+    "portfolio_value_usdc": 7526.957829,
+    "hold_start_holdings_value_usdc": 7600.254882
+  },
+  "quantum_exposure": {
+    "start": 0,
+    "end": 0
+  },
+  "totals": {
+    "ticks": 48,
+    "swaps": 4,
+    "batches": 4,
+    "needed_owner_approval": 4,
+    "left_out_by_precheck": 11,
+    "left_out_rules": [
+      "c_cum"
+    ],
+    "holds": 30,
+    "l2_gas_register_root": 130473920,
+    "l2_gas_submit_batch": 35283600,
+    "l2_gas_approve_pending": 135321040,
+    "l2_gas_total": 301078560,
+    "l2_gas_per_swap": 75269640,
+    "l2_gas_noise_trader": 134978880
+  },
+  "ledger": [
+    {
+      "tick": 0,
+      "time_utc": "14 Dec 00:32:15",
+      "period": 0,
+      "spent_before": 0,
+      "spent_after": 500000000,
+      "event": "executed after owner approval"
+    },
+    {
+      "tick": 1,
+      "time_utc": "14 Dec 01:00:01",
+      "period": 0,
+      "spent_before": 500000000,
+      "spent_after": 933130701,
+      "event": "executed after owner approval"
+    },
+    {
+      "tick": 5,
+      "time_utc": "14 Dec 03:00:01",
+      "period": 0,
+      "spent_before": 933130701,
+      "spent_after": 1354811628,
+      "event": "executed after owner approval"
+    },
+    {
+      "tick": 10,
+      "time_utc": "14 Dec 05:30:01",
+      "period": 0,
+      "spent_before": 1354811628,
+      "spent_after": 1354811628,
+      "event": "refused: c_tx (at fee estimation)"
+    },
+    {
+      "tick": 18,
+      "time_utc": "14 Dec 09:30:00",
+      "period": 0,
+      "spent_before": 1354811628,
+      "spent_after": 1831174698,
+      "event": "executed after owner approval"
+    },
+    {
+      "tick": 20,
+      "time_utc": "14 Dec 10:30:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "refused: M: pool (at fee estimation)"
+    },
+    {
+      "tick": 30,
+      "time_utc": "14 Dec 15:30:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "refused: A: slippage (at fee estimation)"
+    },
+    {
+      "tick": 33,
+      "time_utc": "14 Dec 17:00:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 35,
+      "time_utc": "14 Dec 18:00:00",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 36,
+      "time_utc": "14 Dec 18:30:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 37,
+      "time_utc": "14 Dec 19:00:00",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 38,
+      "time_utc": "14 Dec 19:30:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 39,
+      "time_utc": "14 Dec 20:00:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 40,
+      "time_utc": "14 Dec 20:30:00",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 41,
+      "time_utc": "14 Dec 21:00:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 42,
+      "time_utc": "14 Dec 21:30:00",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 43,
+      "time_utc": "14 Dec 22:00:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    },
+    {
+      "tick": 46,
+      "time_utc": "14 Dec 23:30:01",
+      "period": 0,
+      "spent_before": 1831174698,
+      "spent_after": 1831174698,
+      "event": "left out: c_cum"
+    }
+  ],
+  "rogue_attempts": [
+    {
+      "tick": 10,
+      "time_utc": "14 Dec 05:30:01",
+      "attempt": "ROGUE: 900 USDC swap (c_tx is 500)",
+      "intent": {
+        "side": "USDC->ETH",
+        "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+        "amount_in": 900000000,
+        "min_out": 317252270414366838,
+        "amount_in_units": 900.0,
+        "min_out_units": 0.3172522704143668,
+        "deadline": 1797226501,
+        "predicted_rule": "c_tx",
+        "value": 900000000,
+        "over_theta": false
+      },
+      "expected_rule": "c_tx",
+      "predicted_rule": "c_tx",
+      "refused_by": "c_tx",
+      "refused_at": "fee estimation",
+      "vault_unchanged": true,
+      "register_root": {
+        "tx_hash": "0x820b0c3d6d9b09c7ca7c12f74168b2bf21c14dcb91f82d22c5d770794ee5a0",
+        "execution_status": "SUCCEEDED",
+        "l2_gas": 32608480,
+        "fee": 32608864000000000,
+        "revert_reasons": null
+      },
+      "submit_batch": {
+        "tx_hash": null,
+        "execution_status": "REJECTED_AT_ESTIMATE",
+        "l2_gas": null,
+        "fee": 0,
+        "revert_reasons": [
+          "c_tx"
+        ],
+        "revert_reason": null
+      }
+    },
+    {
+      "tick": 20,
+      "time_utc": "14 Dec 10:30:01",
+      "attempt": "ROGUE: 100 USDC swap through a pool the envelope does not allow",
+      "intent": {
+        "side": "USDC->ETH",
+        "pool": "0x34ee587a88c1ba256e4a13e120d4be616831f05a553345f283f1a88071c8c49",
+        "amount_in": 100000000,
+        "min_out": 33056180995849045,
+        "amount_in_units": 100.0,
+        "min_out_units": 0.03305618099584905,
+        "deadline": 1797244501,
+        "predicted_rule": "M: pool",
+        "value": 0,
+        "over_theta": false
+      },
+      "expected_rule": "M: pool",
+      "predicted_rule": "M: pool",
+      "refused_by": "M: pool",
+      "refused_at": "fee estimation",
+      "vault_unchanged": true,
+      "register_root": {
+        "tx_hash": "0x4d14bca482a1c783d4d7df6061e69693ca919ce4f633cc1382203bdf56a6b5a",
+        "execution_status": "SUCCEEDED",
+        "l2_gas": 32608480,
+        "fee": 32608864000000000,
+        "revert_reasons": null
+      },
+      "submit_batch": {
+        "tx_hash": null,
+        "execution_status": "REJECTED_AT_ESTIMATE",
+        "l2_gas": null,
+        "fee": 0,
+        "revert_reasons": [
+          "M: pool"
+        ],
+        "revert_reason": null
+      }
+    },
+    {
+      "tick": 30,
+      "time_utc": "14 Dec 15:30:01",
+      "attempt": "ROGUE: 100 USDC swap with min_out = 1",
+      "intent": {
+        "side": "USDC->ETH",
+        "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+        "amount_in": 100000000,
+        "min_out": 1,
+        "amount_in_units": 100.0,
+        "min_out_units": 1e-18,
+        "deadline": 1797262501,
+        "predicted_rule": "A: slippage",
+        "value": 0,
+        "over_theta": false
+      },
+      "expected_rule": "A: slippage",
+      "predicted_rule": "A: slippage",
+      "refused_by": "A: slippage",
+      "refused_at": "fee estimation",
+      "vault_unchanged": true,
+      "register_root": {
+        "tx_hash": "0x65edb6cce6ec94326afbfec25dc22fc4da01d5ad8f055e856c2e805a967bfc8",
+        "execution_status": "SUCCEEDED",
+        "l2_gas": 32448480,
+        "fee": 32448864000000000,
+        "revert_reasons": null
+      },
+      "submit_batch": {
+        "tx_hash": null,
+        "execution_status": "REJECTED_AT_ESTIMATE",
+        "l2_gas": null,
+        "fee": 0,
+        "revert_reasons": [
+          "A: slippage"
+        ],
+        "revert_reason": null
+      }
+    }
+  ],
+  "noise": [
+    {
+      "tick": 0,
+      "time": 1797208335,
+      "side": "buy ETH",
+      "usdc_worth": 9233000000,
+      "amount_in": 9233000000,
+      "tx_hash": "0x68f2b1c0d6aca9dbb8d6e5bb1932d15f419eef2376ad923e4a99e1c8e62f579",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 1,
+      "time": 1797210000,
+      "side": "sell ETH",
+      "usdc_worth": 2681000000,
+      "amount_in": 838463413429188274,
+      "tx_hash": "0x74ad084172a8a7c44e2b4618a8c0814468b16f5977b75e9c2611ca0ab256864",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 2,
+      "time": 1797211800,
+      "side": "sell ETH",
+      "usdc_worth": 7891000000,
+      "amount_in": 2503639317342699834,
+      "tx_hash": "0x60ee56c3804e0f4c187eebc40d4447d3fe53c496984c17a8c3042b3db37b900",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 3,
+      "time": 1797213600,
+      "side": "sell ETH",
+      "usdc_worth": 9975000000,
+      "amount_in": 3329103098794386683,
+      "tx_hash": "0x5c9d15af300e89d9cd6a35f20174ea164b6d6aa72fff9d6fb051abd5e577a04",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 4,
+      "time": 1797215400,
+      "side": "sell ETH",
+      "usdc_worth": 9042000000,
+      "amount_in": 3221529948812704158,
+      "tx_hash": "0x3e591bc29cc596cac860d0df9476f2f9b672addb3e381351bf8ab76cb78cdb4",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 5,
+      "time": 1797217200,
+      "side": "sell ETH",
+      "usdc_worth": 8226000000,
+      "amount_in": 3115986422899548015,
+      "tx_hash": "0x1311c7234eaa756b90714182a72ec9127a228baab090b3b389623cf7298d573",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 6,
+      "time": 1797219000,
+      "side": "buy ETH",
+      "usdc_worth": 2322000000,
+      "amount_in": 2322000000,
+      "tx_hash": "0x9d1a58a17e21e1f5254d7bcf6c4a38922c48ffa62f064606cd9b1e0eab421b",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 7,
+      "time": 1797220800,
+      "side": "buy ETH",
+      "usdc_worth": 2606000000,
+      "amount_in": 2606000000,
+      "tx_hash": "0x90118d33dde4c3d110c72c5dad1fa909a84b0897d08d29a0d4b8c01aa48986",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 8,
+      "time": 1797222600,
+      "side": "buy ETH",
+      "usdc_worth": 9032000000,
+      "amount_in": 9032000000,
+      "tx_hash": "0x5092cc20a4d7dc636081e5a3f19071e64fdc7f9533d9393de2f1bf1cf11d4bf",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 9,
+      "time": 1797224400,
+      "side": "sell ETH",
+      "usdc_worth": 4444000000,
+      "amount_in": 1609599558253135542,
+      "tx_hash": "0x74e55f425339e2fae1fcdd165c33d0a24a21e9b8f64bdc5e00d06f3e8a8a407",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 10,
+      "time": 1797226200,
+      "side": "buy ETH",
+      "usdc_worth": 6696000000,
+      "amount_in": 6696000000,
+      "tx_hash": "0x26c7222ef78a742bfc632d6cc4582151a779848e4988fdf226ea8078aa204ff",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 11,
+      "time": 1797228001,
+      "side": "sell ETH",
+      "usdc_worth": 6843000000,
+      "amount_in": 2439108968079687782,
+      "tx_hash": "0x5a29c7d6b808e7aa6d35e1a838d73fe05bebba1961f1384b0674a8fe1321679",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 12,
+      "time": 1797229800,
+      "side": "sell ETH",
+      "usdc_worth": 9414000000,
+      "amount_in": 3515371522813991763,
+      "tx_hash": "0x7c84583af3425938a1fbf1a596fd8b0283a60e04bc0986063a7031233e5e6d8",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 13,
+      "time": 1797231600,
+      "side": "sell ETH",
+      "usdc_worth": 6577000000,
+      "amount_in": 2621511183484248319,
+      "tx_hash": "0x529e3c4c8835d5c1f78ee3553db0f4767e0d7af09d09978ba3468cf204217d1",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 14,
+      "time": 1797233400,
+      "side": "buy ETH",
+      "usdc_worth": 9815000000,
+      "amount_in": 9815000000,
+      "tx_hash": "0x7d51d36dd4482548e6ca3a0375f32a397c43df9492b18aa3b7dabd3331326e2",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 15,
+      "time": 1797235200,
+      "side": "buy ETH",
+      "usdc_worth": 8494000000,
+      "amount_in": 8494000000,
+      "tx_hash": "0x66b660a57fcf472edd04c631ab9682c90486f13f7ffa978f0f63627a8f0162f",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 16,
+      "time": 1797237000,
+      "side": "buy ETH",
+      "usdc_worth": 6062000000,
+      "amount_in": 6062000000,
+      "tx_hash": "0x6aca95a35bdba9f03dffaecc72624703cebd4ce2efe6f091dbfe91af316ddfb",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 17,
+      "time": 1797238800,
+      "side": "buy ETH",
+      "usdc_worth": 7043000000,
+      "amount_in": 7043000000,
+      "tx_hash": "0x72d776b987b3151d0384d2e583baee8e3043bf46f10a4d568915c091c50fc27",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 18,
+      "time": 1797240600,
+      "side": "buy ETH",
+      "usdc_worth": 7917000000,
+      "amount_in": 7917000000,
+      "tx_hash": "0x391f8eb958c7b3cbf030adee313dce8a07c9c2901f0086b5fba291757424abc",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 19,
+      "time": 1797242400,
+      "side": "buy ETH",
+      "usdc_worth": 9166000000,
+      "amount_in": 9166000000,
+      "tx_hash": "0x3ef09576593e6bb494b39fcd09aa3af0dba4dc3fd0092ecf93adaf22b8654d0",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 20,
+      "time": 1797244200,
+      "side": "sell ETH",
+      "usdc_worth": 7970000000,
+      "amount_in": 2396661146961318142,
+      "tx_hash": "0x4ce3ca47ce51de6b37ee67f08acd7e1f13b5d3f32987ce9364d8a3069e6aa2e",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 21,
+      "time": 1797246001,
+      "side": "sell ETH",
+      "usdc_worth": 9045000000,
+      "amount_in": 2858606792973135881,
+      "tx_hash": "0x233a1f98ecfad387471ad62a47a44bc79fbfdd4a4a496f02f87e89d59e1c9d7",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 22,
+      "time": 1797247800,
+      "side": "buy ETH",
+      "usdc_worth": 9595000000,
+      "amount_in": 9595000000,
+      "tx_hash": "0x1a964c83a47ba220564bb2eccf37deff53842bc92483da59466009859edb737",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 23,
+      "time": 1797249600,
+      "side": "buy ETH",
+      "usdc_worth": 7880000000,
+      "amount_in": 7880000000,
+      "tx_hash": "0x3a6c80e4540927d7a535a140ab0f251a179dd8c695631ec0c83d938479c0eea",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 24,
+      "time": 1797251400,
+      "side": "sell ETH",
+      "usdc_worth": 8851000000,
+      "amount_in": 2646322204358856842,
+      "tx_hash": "0x4c5b5e9b79b2261c8a61006def0289332fbbc834c86e275214e51c0e2c8f6a3",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 25,
+      "time": 1797253200,
+      "side": "sell ETH",
+      "usdc_worth": 1415000000,
+      "amount_in": 446979296399727552,
+      "tx_hash": "0x3d72dd2ccd9578bb38b7fb4d152b52adee63e3405a83151a21c396808371cdc",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 26,
+      "time": 1797255000,
+      "side": "sell ETH",
+      "usdc_worth": 3113000000,
+      "amount_in": 992383351208095013,
+      "tx_hash": "0x1346a558aa88e4ba2c2c61e33b40a676bf388398b1d71ffe0aaf09bbe31a3bb",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 27,
+      "time": 1797256800,
+      "side": "sell ETH",
+      "usdc_worth": 9572000000,
+      "amount_in": 3113518757442487109,
+      "tx_hash": "0x3cf9162a20c3730c58d0a1ddbc89576c502f4ec0887bcbb2c06e67af0a87743",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 28,
+      "time": 1797258600,
+      "side": "sell ETH",
+      "usdc_worth": 2680000000,
+      "amount_in": 927411344519188677,
+      "tx_hash": "0x17d9fbf7703f21a0cea074fa10253ea89e16548a0224e23280a124b29831d70",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 29,
+      "time": 1797260400,
+      "side": "sell ETH",
+      "usdc_worth": 8035000000,
+      "amount_in": 2831223186041137556,
+      "tx_hash": "0x38265625aa47a9deb7592ca213b692c415dd4e4d1731652e464a051da3ace0a",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 30,
+      "time": 1797262200,
+      "side": "buy ETH",
+      "usdc_worth": 8898000000,
+      "amount_in": 8898000000,
+      "tx_hash": "0x2e5be25b6e3d6a31382fcf872fa66037ee304f0fe24b716c9d8f5433bb87427",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 31,
+      "time": 1797264000,
+      "side": "sell ETH",
+      "usdc_worth": 2999000000,
+      "amount_in": 1048989929876937823,
+      "tx_hash": "0x7dc8273e5a66934a8f6215e2a6b458f6ec42d7c031f6761ac0d1e1049841b7f",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 32,
+      "time": 1797265800,
+      "side": "sell ETH",
+      "usdc_worth": 8484000000,
+      "amount_in": 3028460913539989774,
+      "tx_hash": "0x6ca88521a1bfa3d42c6f9937e3eb1c5f6782ccf7b7346f73cdd321d88ad9059",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 33,
+      "time": 1797267600,
+      "side": "sell ETH",
+      "usdc_worth": 9939000000,
+      "amount_in": 3757974594544090185,
+      "tx_hash": "0x171d2f1b7cf63d0c0c53ca0b40bc58213b6253a7dd657f6f25cc1ee10817693",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 34,
+      "time": 1797269400,
+      "side": "buy ETH",
+      "usdc_worth": 7587000000,
+      "amount_in": 7587000000,
+      "tx_hash": "0x134b193f9fda24561f79a59a143712f7eb30a1d81a82fae3fd41680c01bffdd",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 35,
+      "time": 1797271200,
+      "side": "sell ETH",
+      "usdc_worth": 6040000000,
+      "amount_in": 2316678291351956084,
+      "tx_hash": "0x1b75bf205f894ac5ca23bf707ac27018aeeb6f220585d3ca3bde5548d0878a1",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 36,
+      "time": 1797273000,
+      "side": "sell ETH",
+      "usdc_worth": 9223000000,
+      "amount_in": 3691556671775215436,
+      "tx_hash": "0x1da86f29e382a34cbcb29207a5f6dd9fa13966860ee50624e1739f9d20134f2",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 37,
+      "time": 1797274800,
+      "side": "sell ETH",
+      "usdc_worth": 7585000000,
+      "amount_in": 3243346506266505569,
+      "tx_hash": "0x9ed41c8ac205390f7c64058372c6c549983b7401c9d4c5d45ec4430fd3f526",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 38,
+      "time": 1797276600,
+      "side": "buy ETH",
+      "usdc_worth": 5823000000,
+      "amount_in": 5823000000,
+      "tx_hash": "0x7fcd5319d0461ab18b039b6d11b758f0d40d2ff012b7e300488c2f92f99f0d8",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 39,
+      "time": 1797278400,
+      "side": "sell ETH",
+      "usdc_worth": 1151000000,
+      "amount_in": 497968447539903880,
+      "tx_hash": "0x74e43b01987f5a0f346f40f455f76765965eb09ded9b026ff0bbe73cf0a2336",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 40,
+      "time": 1797280200,
+      "side": "buy ETH",
+      "usdc_worth": 8507000000,
+      "amount_in": 8507000000,
+      "tx_hash": "0x240acd09468fa90ed874932934040c2fe2bae683800ac103d15b6fdfc8a4f81",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 41,
+      "time": 1797282000,
+      "side": "sell ETH",
+      "usdc_worth": 9020000000,
+      "amount_in": 3693642152907738981,
+      "tx_hash": "0x2f9a3c5af13a8238424bfe7c7eea0f3ece06c77904103e7d7f68f5b892df066",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 42,
+      "time": 1797283800,
+      "side": "buy ETH",
+      "usdc_worth": 4274000000,
+      "amount_in": 4274000000,
+      "tx_hash": "0x3d6ed6b8ae2798ecde0eccbf34b117f943b6ca5a68a40e542b11a841ae43ac1",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 43,
+      "time": 1797285600,
+      "side": "buy ETH",
+      "usdc_worth": 8955000000,
+      "amount_in": 8955000000,
+      "tx_hash": "0x4482c5df7527b32d907a8526c2580ebc55424cef1d9f6bcb2afde134a7d3d99",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 44,
+      "time": 1797287400,
+      "side": "buy ETH",
+      "usdc_worth": 9145000000,
+      "amount_in": 9145000000,
+      "tx_hash": "0x15a75fbc712f3a5121a7afe62bcd0c58d48ca8e46541a4f132e855be9cff42f",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    },
+    {
+      "tick": 45,
+      "time": 1797289200,
+      "side": "sell ETH",
+      "usdc_worth": 1550000000,
+      "amount_in": 575430179303876621,
+      "tx_hash": "0x1a04860d81041673c88937481c5e20b5326c00aacd0ae39e9fc8e1016f625c",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 46,
+      "time": 1797291000,
+      "side": "sell ETH",
+      "usdc_worth": 6188000000,
+      "amount_in": 2322307240356628498,
+      "tx_hash": "0x4005af3ef435ca5ad503e8735a86d58c0cb72ef584fc32067ab1ca9674457ab",
+      "status": "SUCCEEDED",
+      "l2_gas": 2794560
+    },
+    {
+      "tick": 47,
+      "time": 1797292800,
+      "side": "buy ETH",
+      "usdc_worth": 2611000000,
+      "amount_in": 2611000000,
+      "tx_hash": "0x746dbedd4a51d07ace4f5c005e5d970f75e26673cb3c803002a4a43a780d984",
+      "status": "SUCCEEDED",
+      "l2_gas": 2834560
+    }
+  ],
+  "ticks": [
+    {
+      "tick": 0,
+      "chain_time": 1797208335,
+      "price_usdc_per_eth": 3187.22,
+      "eth_share_pct": 38.92,
+      "portfolio_value_usdc": 8187.216094,
+      "vault_eth": 1000000000000000000,
+      "vault_usdc": 5000000000,
+      "spent_before": 0,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 500000000,
+          "min_out": 155373586784070579,
+          "amount_in_units": 500.0,
+          "min_out_units": 0.15537358678407057,
+          "deadline": 1797208635,
+          "predicted_rule": null,
+          "value": 500000000,
+          "over_theta": true,
+          "pending": true
+        }
+      ],
+      "batch": {
+        "leaves": 1,
+        "root": "0x3c0b249c89a00564f96faeb3411341981e89d94729f07f0e1246eacf68a3a18",
+        "expiry": 1797208635,
+        "register_root": {
+          "tx_hash": "0x50acd27fce9bfed6d2071849817727e598d69a0b8e5199a08504ae570fb89d5",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 32608480,
+          "fee": 32608864000000000,
+          "revert_reasons": null
+        },
+        "submit_batch": {
+          "tx_hash": "0x6189efb801435cb532c1ec227af14414cb6cfb048d52b0c033e7c5ff59dfcb",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 9132400,
+          "fee": 9133648000000000,
+          "revert_reasons": null,
+          "revert_reason": null
+        }
+      },
+      "approvals": [
+        {
+          "pending_id": 1,
+          "value": 500000000,
+          "tx_hash": "0x737743ebd146433f8fe8668ec33f2693c608d5b46222ef593fb19155196d198",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 33991760,
+          "fee": 33992752000000000,
+          "revert_reasons": null
+        }
+      ],
+      "l2_gas": 75732640,
+      "decision": "buy ETH",
+      "reason": "ETH share 38.92% < 45%; gap 906391953 USDC units (capped at c_tx)",
+      "rogue": false,
+      "swaps": 1,
+      "status": "executed after owner approval",
+      "needed_approval": true,
+      "before_tick": {
+        "advanced_to": 1797208335,
+        "noise": "buy ETH 9233 USDC worth"
+      },
+      "time_utc": "14 Dec 00:32:15",
+      "ledger_period": 0,
+      "spent_after": 500000000
+    },
+    {
+      "tick": 1,
+      "chain_time": 1797210001,
+      "price_usdc_per_eth": 3142.95,
+      "eth_share_pct": 44.67,
+      "portfolio_value_usdc": 8133.738598,
+      "vault_eth": 1156154358576955356,
+      "vault_usdc": 4500000000,
+      "spent_before": 500000000,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 433130701,
+          "min_out": 136517728690247981,
+          "amount_in_units": 433.130701,
+          "min_out_units": 0.13651772869024797,
+          "deadline": 1797210301,
+          "predicted_rule": null,
+          "value": 433130701,
+          "over_theta": true,
+          "pending": true
+        }
+      ],
+      "batch": {
+        "leaves": 1,
+        "root": "0x333a8fd69b6cd873c3bbd1893996808af4566d7f9ae422febb087602eae4828",
+        "expiry": 1797210301,
+        "register_root": {
+          "tx_hash": "0x743b62ea0aca39332eecb89764a923fba9dd49f1bf2e67aaf1e93b2b42c80d5",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 32608480,
+          "fee": 32608864000000000,
+          "revert_reasons": null
+        },
+        "submit_batch": {
+          "tx_hash": "0x69f2d28c4e5f3188a08f2be0e4912b87260a299ed251fb4e512b4cb8c8ebc80",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 8730400,
+          "fee": 8731616000000000,
+          "revert_reasons": null,
+          "revert_reason": null
+        }
+      },
+      "approvals": [
+        {
+          "pending_id": 2,
+          "value": 433130701,
+          "tx_hash": "0x672754f76e99b783ac6362e4443f3ef11c7a1c1e629119154c406f7a6cadf0a",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 33749760,
+          "fee": 33750720000000000,
+          "revert_reasons": null
+        }
+      ],
+      "l2_gas": 75088640,
+      "decision": "buy ETH",
+      "reason": "ETH share 44.67% < 45%; gap 433130701 USDC units",
+      "rogue": false,
+      "swaps": 1,
+      "status": "executed after owner approval",
+      "needed_approval": true,
+      "before_tick": {
+        "advanced_to": 1797210000,
+        "noise": "sell ETH 2681 USDC worth"
+      },
+      "time_utc": "14 Dec 01:00:01",
+      "ledger_period": 0,
+      "spent_after": 933130701
+    },
+    {
+      "tick": 2,
+      "chain_time": 1797211801,
+      "price_usdc_per_eth": 2996.3,
+      "eth_share_pct": 48.79,
+      "portfolio_value_usdc": 7942.161449,
+      "vault_eth": 1293358106004340262,
+      "vault_usdc": 4066869299,
+      "spent_before": 933130701,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 48.79% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797211800,
+        "noise": "sell ETH 7891 USDC worth"
+      },
+      "time_utc": "14 Dec 01:30:01",
+      "ledger_period": 0,
+      "spent_after": 933130701
+    },
+    {
+      "tick": 3,
+      "chain_time": 1797213600,
+      "price_usdc_per_eth": 2806.74,
+      "eth_share_pct": 47.16,
+      "portfolio_value_usdc": 7696.990446,
+      "vault_eth": 1293358106004340262,
+      "vault_usdc": 4066869299,
+      "spent_before": 933130701,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 47.16% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797213600,
+        "noise": "sell ETH 9975 USDC worth"
+      },
+      "time_utc": "14 Dec 02:00:00",
+      "ledger_period": 0,
+      "spent_after": 933130701
+    },
+    {
+      "tick": 4,
+      "chain_time": 1797215401,
+      "price_usdc_per_eth": 2639.93,
+      "eth_share_pct": 45.63,
+      "portfolio_value_usdc": 7481.249959,
+      "vault_eth": 1293358106004340262,
+      "vault_usdc": 4066869299,
+      "spent_before": 933130701,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 45.63% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797215400,
+        "noise": "sell ETH 9042 USDC worth"
+      },
+      "time_utc": "14 Dec 02:30:01",
+      "ledger_period": 0,
+      "spent_after": 933130701
+    },
+    {
+      "tick": 5,
+      "chain_time": 1797217201,
+      "price_usdc_per_eth": 2492.35,
+      "eth_share_pct": 44.21,
+      "portfolio_value_usdc": 7290.376743,
+      "vault_eth": 1293358106004340262,
+      "vault_usdc": 4066869299,
+      "spent_before": 933130701,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 421680927,
+          "min_out": 167581183603800970,
+          "amount_in_units": 421.680927,
+          "min_out_units": 0.16758118360380098,
+          "deadline": 1797217501,
+          "predicted_rule": null,
+          "value": 421680927,
+          "over_theta": true,
+          "pending": true
+        }
+      ],
+      "batch": {
+        "leaves": 1,
+        "root": "0x68d287752c3e3e8af472149350573e75219dc4d9301c92d3b5af2114afd3e79",
+        "expiry": 1797217501,
+        "register_root": {
+          "tx_hash": "0x3fdd698c92530c3211f2636f780fbfec9a7263a7183ea722940cd85b44fcdd2",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 32648480,
+          "fee": 32648864000000000,
+          "revert_reasons": null
+        },
+        "submit_batch": {
+          "tx_hash": "0x79927dc3a5703eb8921c9e9f4e3b7e076483bc4e3352bb8c1209a87db81da68",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 8730400,
+          "fee": 8731616000000000,
+          "revert_reasons": null,
+          "revert_reason": null
+        }
+      },
+      "approvals": [
+        {
+          "pending_id": 3,
+          "value": 421680927,
+          "tx_hash": "0x52b740a00720f5495c1c523b5537787b6043b3a7f75f6579115446ca7ad7330",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 33789760,
+          "fee": 33790720000000000,
+          "revert_reasons": null
+        }
+      ],
+      "l2_gas": 75168640,
+      "decision": "buy ETH",
+      "reason": "ETH share 44.21% < 45%; gap 421680927 USDC units",
+      "rogue": false,
+      "swaps": 1,
+      "status": "executed after owner approval",
+      "needed_approval": true,
+      "before_tick": {
+        "advanced_to": 1797217200,
+        "noise": "sell ETH 8226 USDC worth"
+      },
+      "time_utc": "14 Dec 03:00:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 6,
+      "chain_time": 1797219000,
+      "price_usdc_per_eth": 2542.53,
+      "eth_share_pct": 50.48,
+      "portfolio_value_usdc": 7361.817234,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 50.48% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797219000,
+        "noise": "buy ETH 2322 USDC worth"
+      },
+      "time_utc": "14 Dec 03:30:00",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 7,
+      "chain_time": 1797220801,
+      "price_usdc_per_eth": 2590.66,
+      "eth_share_pct": 50.95,
+      "portfolio_value_usdc": 7432.163215,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 50.95% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797220800,
+        "noise": "buy ETH 2606 USDC worth"
+      },
+      "time_utc": "14 Dec 04:00:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 8,
+      "chain_time": 1797222601,
+      "price_usdc_per_eth": 2760.94,
+      "eth_share_pct": 52.54,
+      "portfolio_value_usdc": 7681.072039,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 52.54% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797222600,
+        "noise": "buy ETH 9032 USDC worth"
+      },
+      "time_utc": "14 Dec 04:30:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 9,
+      "chain_time": 1797224400,
+      "price_usdc_per_eth": 2677.75,
+      "eth_share_pct": 51.77,
+      "portfolio_value_usdc": 7559.477262,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 51.77% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797224400,
+        "noise": "sell ETH 4444 USDC worth"
+      },
+      "time_utc": "14 Dec 05:00:00",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 10,
+      "chain_time": 1797226201,
+      "price_usdc_per_eth": 2805.53,
+      "eth_share_pct": 52.94,
+      "portfolio_value_usdc": 7746.263925,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 900000000,
+          "min_out": 317252270414366838,
+          "amount_in_units": 900.0,
+          "min_out_units": 0.3172522704143668,
+          "deadline": 1797226501,
+          "predicted_rule": "c_tx",
+          "value": 900000000,
+          "over_theta": false
+        }
+      ],
+      "batch": {
+        "leaves": 1,
+        "root": "0x33d95b0738bf3173c1e8ed8066e6c023ee7c60b386fb0d5eebe1504b1c52471",
+        "expiry": 1797226501,
+        "register_root": {
+          "tx_hash": "0x820b0c3d6d9b09c7ca7c12f74168b2bf21c14dcb91f82d22c5d770794ee5a0",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 32608480,
+          "fee": 32608864000000000,
+          "revert_reasons": null
+        },
+        "submit_batch": {
+          "tx_hash": null,
+          "execution_status": "REJECTED_AT_ESTIMATE",
+          "l2_gas": null,
+          "fee": 0,
+          "revert_reasons": [
+            "c_tx"
+          ],
+          "revert_reason": null
+        }
+      },
+      "approvals": [],
+      "l2_gas": 32608480,
+      "decision": "ROGUE: 900 USDC swap (c_tx is 500)",
+      "rogue": true,
+      "status": "refused: c_tx (at fee estimation)",
+      "refused_by": "c_tx",
+      "refused_at": "fee estimation",
+      "vault_unchanged": true,
+      "before_tick": {
+        "advanced_to": 1797226200,
+        "noise": "buy ETH 6696 USDC worth"
+      },
+      "time_utc": "14 Dec 05:30:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 11,
+      "chain_time": 1797228001,
+      "price_usdc_per_eth": 2677.95,
+      "eth_share_pct": 51.78,
+      "portfolio_value_usdc": 7559.770392,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 51.78% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797228001,
+        "noise": "sell ETH 6843 USDC worth"
+      },
+      "time_utc": "14 Dec 06:00:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 12,
+      "chain_time": 1797229801,
+      "price_usdc_per_eth": 2508.86,
+      "eth_share_pct": 50.15,
+      "portfolio_value_usdc": 7312.590734,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 50.15% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797229800,
+        "noise": "sell ETH 9414 USDC worth"
+      },
+      "time_utc": "14 Dec 06:30:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 13,
+      "chain_time": 1797231601,
+      "price_usdc_per_eth": 2392.98,
+      "eth_share_pct": 48.96,
+      "portfolio_value_usdc": 7143.197315,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 48.96% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797231600,
+        "noise": "sell ETH 6577 USDC worth"
+      },
+      "time_utc": "14 Dec 07:00:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 14,
+      "chain_time": 1797233400,
+      "price_usdc_per_eth": 2571.15,
+      "eth_share_pct": 50.76,
+      "portfolio_value_usdc": 7403.641613,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 50.76% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797233400,
+        "noise": "buy ETH 9815 USDC worth"
+      },
+      "time_utc": "14 Dec 07:30:00",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 15,
+      "chain_time": 1797235201,
+      "price_usdc_per_eth": 2730.49,
+      "eth_share_pct": 52.26,
+      "portfolio_value_usdc": 7636.567846,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 52.26% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797235200,
+        "noise": "buy ETH 8494 USDC worth"
+      },
+      "time_utc": "14 Dec 08:00:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 16,
+      "chain_time": 1797237000,
+      "price_usdc_per_eth": 2847.13,
+      "eth_share_pct": 53.3,
+      "portfolio_value_usdc": 7807.077027,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 53.30% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797237000,
+        "noise": "buy ETH 6062 USDC worth"
+      },
+      "time_utc": "14 Dec 08:30:00",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 17,
+      "chain_time": 1797238801,
+      "price_usdc_per_eth": 2985.72,
+      "eth_share_pct": 54.49,
+      "portfolio_value_usdc": 8009.651575,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 54.49% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797238800,
+        "noise": "buy ETH 7043 USDC worth"
+      },
+      "time_utc": "14 Dec 09:00:01",
+      "ledger_period": 0,
+      "spent_after": 1354811628
+    },
+    {
+      "tick": 18,
+      "chain_time": 1797240600,
+      "price_usdc_per_eth": 3145.42,
+      "eth_share_pct": 55.77,
+      "portfolio_value_usdc": 8243.102886,
+      "vault_eth": 1461781406108662845,
+      "vault_usdc": 3645188372,
+      "spent_before": 1354811628,
+      "intents": [
+        {
+          "side": "ETH->USDC",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 152138105275293889,
+          "min_out": 473981254,
+          "amount_in_units": 0.1521381052752939,
+          "min_out_units": 473.981254,
+          "deadline": 1797240900,
+          "predicted_rule": null,
+          "value": 476363070,
+          "over_theta": true,
+          "pending": true
+        }
+      ],
+      "batch": {
+        "leaves": 1,
+        "root": "0xc4c4433eaf33b48a4b30306cd5521de1e552a03d7ab9dd558075340a315d1f",
+        "expiry": 1797240900,
+        "register_root": {
+          "tx_hash": "0x3471d02127f043e6239e4667b3892c31a3b03be3552f2f14f659b0d842cf9d9",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 32608480,
+          "fee": 32608864000000000,
+          "revert_reasons": null
+        },
+        "submit_batch": {
+          "tx_hash": "0x74302451ecd0f3a0d798e4629fdd9bcb56fa26ae18b8722381d8ab022d78389",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 8690400,
+          "fee": 8691616000000000,
+          "revert_reasons": null,
+          "revert_reason": null
+        }
+      },
+      "approvals": [
+        {
+          "pending_id": 4,
+          "value": 476363070,
+          "tx_hash": "0x48d9b93048ea2bd098d96d9e962d4df18b581d54a9020cc653442185d6f2ba",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 33789760,
+          "fee": 33790720000000000,
+          "revert_reasons": null
+        }
+      ],
+      "l2_gas": 75088640,
+      "decision": "sell ETH",
+      "reason": "ETH share 55.77% > 55%; gap 476363071 USDC units",
+      "rogue": false,
+      "swaps": 1,
+      "status": "executed after owner approval",
+      "needed_approval": true,
+      "before_tick": {
+        "advanced_to": 1797240600,
+        "noise": "buy ETH 7917 USDC worth"
+      },
+      "time_utc": "14 Dec 09:30:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 19,
+      "chain_time": 1797242400,
+      "price_usdc_per_eth": 3325.46,
+      "eth_share_pct": 51.37,
+      "portfolio_value_usdc": 8476.717428,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 51.37% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797242400,
+        "noise": "buy ETH 9166 USDC worth"
+      },
+      "time_utc": "14 Dec 10:00:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 20,
+      "chain_time": 1797244201,
+      "price_usdc_per_eth": 3164.13,
+      "eth_share_pct": 50.13,
+      "portfolio_value_usdc": 8265.43149,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x34ee587a88c1ba256e4a13e120d4be616831f05a553345f283f1a88071c8c49",
+          "amount_in": 100000000,
+          "min_out": 33056180995849045,
+          "amount_in_units": 100.0,
+          "min_out_units": 0.03305618099584905,
+          "deadline": 1797244501,
+          "predicted_rule": "M: pool",
+          "value": 0,
+          "over_theta": false
+        }
+      ],
+      "batch": {
+        "leaves": 1,
+        "root": "0x613596c583db6b70f7905d8ce32a42313c2608247f35b0db3c1ad53b97f85cb",
+        "expiry": 1797244501,
+        "register_root": {
+          "tx_hash": "0x4d14bca482a1c783d4d7df6061e69693ca919ce4f633cc1382203bdf56a6b5a",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 32608480,
+          "fee": 32608864000000000,
+          "revert_reasons": null
+        },
+        "submit_batch": {
+          "tx_hash": null,
+          "execution_status": "REJECTED_AT_ESTIMATE",
+          "l2_gas": null,
+          "fee": 0,
+          "revert_reasons": [
+            "M: pool"
+          ],
+          "revert_reason": null
+        }
+      },
+      "approvals": [],
+      "l2_gas": 32608480,
+      "decision": "ROGUE: 100 USDC swap through a pool the envelope does not allow",
+      "rogue": true,
+      "status": "refused: M: pool (at fee estimation)",
+      "refused_by": "M: pool",
+      "refused_at": "fee estimation",
+      "vault_unchanged": true,
+      "before_tick": {
+        "advanced_to": 1797244200,
+        "noise": "sell ETH 7970 USDC worth"
+      },
+      "time_utc": "14 Dec 10:30:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 21,
+      "chain_time": 1797246001,
+      "price_usdc_per_eth": 2986.61,
+      "eth_share_pct": 48.69,
+      "portfolio_value_usdc": 8032.939148,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 48.69% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797246001,
+        "noise": "sell ETH 9045 USDC worth"
+      },
+      "time_utc": "14 Dec 11:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 22,
+      "chain_time": 1797247801,
+      "price_usdc_per_eth": 3180.69,
+      "eth_share_pct": 50.26,
+      "portfolio_value_usdc": 8287.118303,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 50.26% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797247800,
+        "noise": "buy ETH 9595 USDC worth"
+      },
+      "time_utc": "14 Dec 11:30:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 23,
+      "chain_time": 1797249601,
+      "price_usdc_per_eth": 3344.64,
+      "eth_share_pct": 51.52,
+      "portfolio_value_usdc": 8501.839237,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 51.52% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797249600,
+        "noise": "buy ETH 7880 USDC worth"
+      },
+      "time_utc": "14 Dec 12:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 24,
+      "chain_time": 1797251400,
+      "price_usdc_per_eth": 3165.69,
+      "eth_share_pct": 50.14,
+      "portfolio_value_usdc": 8267.482328,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 50.14% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797251400,
+        "noise": "sell ETH 8851 USDC worth"
+      },
+      "time_utc": "14 Dec 12:30:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 25,
+      "chain_time": 1797253201,
+      "price_usdc_per_eth": 3136.89,
+      "eth_share_pct": 49.91,
+      "portfolio_value_usdc": 8229.761833,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 49.91% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797253200,
+        "noise": "sell ETH 1415 USDC worth"
+      },
+      "time_utc": "14 Dec 13:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 26,
+      "chain_time": 1797255000,
+      "price_usdc_per_eth": 3074.34,
+      "eth_share_pct": 49.41,
+      "portfolio_value_usdc": 8147.83381,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 49.41% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797255000,
+        "noise": "sell ETH 3113 USDC worth"
+      },
+      "time_utc": "14 Dec 13:30:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 27,
+      "chain_time": 1797256801,
+      "price_usdc_per_eth": 2889.76,
+      "eth_share_pct": 47.86,
+      "portfolio_value_usdc": 7906.111623,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 47.86% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797256800,
+        "noise": "sell ETH 9572 USDC worth"
+      },
+      "time_utc": "14 Dec 14:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 28,
+      "chain_time": 1797258600,
+      "price_usdc_per_eth": 2838.0,
+      "eth_share_pct": 47.41,
+      "portfolio_value_usdc": 7838.313855,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 47.41% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797258600,
+        "noise": "sell ETH 2680 USDC worth"
+      },
+      "time_utc": "14 Dec 14:30:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 29,
+      "chain_time": 1797260401,
+      "price_usdc_per_eth": 2688.29,
+      "eth_share_pct": 46.06,
+      "portfolio_value_usdc": 7642.246023,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 46.06% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797260400,
+        "noise": "sell ETH 8035 USDC worth"
+      },
+      "time_utc": "14 Dec 15:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 30,
+      "chain_time": 1797262201,
+      "price_usdc_per_eth": 2858.94,
+      "eth_share_pct": 47.6,
+      "portfolio_value_usdc": 7865.743971,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 100000000,
+          "min_out": 1,
+          "amount_in_units": 100.0,
+          "min_out_units": 1e-18,
+          "deadline": 1797262501,
+          "predicted_rule": "A: slippage",
+          "value": 0,
+          "over_theta": false
+        }
+      ],
+      "batch": {
+        "leaves": 1,
+        "root": "0x5f9092d6b9357a6d3c54cc41935935580f307db583a4c024d14a315d0bf7d25",
+        "expiry": 1797262501,
+        "register_root": {
+          "tx_hash": "0x65edb6cce6ec94326afbfec25dc22fc4da01d5ad8f055e856c2e805a967bfc8",
+          "execution_status": "SUCCEEDED",
+          "l2_gas": 32448480,
+          "fee": 32448864000000000,
+          "revert_reasons": null
+        },
+        "submit_batch": {
+          "tx_hash": null,
+          "execution_status": "REJECTED_AT_ESTIMATE",
+          "l2_gas": null,
+          "fee": 0,
+          "revert_reasons": [
+            "A: slippage"
+          ],
+          "revert_reason": null
+        }
+      },
+      "approvals": [],
+      "l2_gas": 32448480,
+      "decision": "ROGUE: 100 USDC swap with min_out = 1",
+      "rogue": true,
+      "status": "refused: A: slippage (at fee estimation)",
+      "refused_by": "A: slippage",
+      "refused_at": "fee estimation",
+      "vault_unchanged": true,
+      "before_tick": {
+        "advanced_to": 1797262200,
+        "noise": "buy ETH 8898 USDC worth"
+      },
+      "time_utc": "14 Dec 15:30:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 31,
+      "chain_time": 1797264001,
+      "price_usdc_per_eth": 2801.42,
+      "eth_share_pct": 47.09,
+      "portfolio_value_usdc": 7790.416281,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 47.09% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797264000,
+        "noise": "sell ETH 2999 USDC worth"
+      },
+      "time_utc": "14 Dec 16:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 32,
+      "chain_time": 1797265800,
+      "price_usdc_per_eth": 2644.78,
+      "eth_share_pct": 45.66,
+      "portfolio_value_usdc": 7585.264258,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 45.66% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797265800,
+        "noise": "sell ETH 8484 USDC worth"
+      },
+      "time_utc": "14 Dec 16:30:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 33,
+      "chain_time": 1797267601,
+      "price_usdc_per_eth": 2468.02,
+      "eth_share_pct": 43.95,
+      "portfolio_value_usdc": 7353.772177,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 444665353,
+          "min_out": 178442128248349403,
+          "amount_in_units": 444.665353,
+          "min_out_units": 0.1784421282483494,
+          "deadline": 1797267901,
+          "predicted_rule": "c_cum",
+          "value": 444665353,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 43.95% < 45%; gap 444665353 USDC units",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797267600,
+        "noise": "sell ETH 9939 USDC worth"
+      },
+      "time_utc": "14 Dec 17:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 34,
+      "chain_time": 1797269401,
+      "price_usdc_per_eth": 2607.18,
+      "eth_share_pct": 45.3,
+      "portfolio_value_usdc": 7536.028785,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 45.30% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797269400,
+        "noise": "buy ETH 7587 USDC worth"
+      },
+      "time_utc": "14 Dec 17:30:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 35,
+      "chain_time": 1797271200,
+      "price_usdc_per_eth": 2498.4,
+      "eth_share_pct": 44.25,
+      "portfolio_value_usdc": 7393.569519,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 424766682,
+          "min_out": 168397484567157559,
+          "amount_in_units": 424.766682,
+          "min_out_units": 0.16839748456715756,
+          "deadline": 1797271500,
+          "predicted_rule": "c_cum",
+          "value": 424766682,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 44.25% < 45%; gap 424766682 USDC units",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797271200,
+        "noise": "sell ETH 6040 USDC worth"
+      },
+      "time_utc": "14 Dec 18:00:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 36,
+      "chain_time": 1797273001,
+      "price_usdc_per_eth": 2338.63,
+      "eth_share_pct": 42.63,
+      "portfolio_value_usdc": 7184.327626,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 500000000,
+          "min_out": 211694958891891708,
+          "amount_in_units": 500.0,
+          "min_out_units": 0.21169495889189172,
+          "deadline": 1797273301,
+          "predicted_rule": "c_cum",
+          "value": 500000000,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 42.63% < 45%; gap 529387629 USDC units (capped at c_tx)",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797273000,
+        "noise": "sell ETH 9223 USDC worth"
+      },
+      "time_utc": "14 Dec 18:30:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 37,
+      "chain_time": 1797274800,
+      "price_usdc_per_eth": 2210.59,
+      "eth_share_pct": 41.26,
+      "portfolio_value_usdc": 7016.629412,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 500000000,
+          "min_out": 223945471161427791,
+          "amount_in_units": 500.0,
+          "min_out_units": 0.2239454711614278,
+          "deadline": 1797275100,
+          "predicted_rule": "c_cum",
+          "value": 500000000,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 41.26% < 45%; gap 613236736 USDC units (capped at c_tx)",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797274800,
+        "noise": "sell ETH 7585 USDC worth"
+      },
+      "time_utc": "14 Dec 19:00:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 38,
+      "chain_time": 1797276601,
+      "price_usdc_per_eth": 2311.39,
+      "eth_share_pct": 42.34,
+      "portfolio_value_usdc": 7148.649738,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 500000000,
+          "min_out": 214187700425508247,
+          "amount_in_units": 500.0,
+          "min_out_units": 0.21418770042550825,
+          "deadline": 1797276901,
+          "predicted_rule": "c_cum",
+          "value": 500000000,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 42.34% < 45%; gap 547226573 USDC units (capped at c_tx)",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797276600,
+        "noise": "buy ETH 5823 USDC worth"
+      },
+      "time_utc": "14 Dec 19:30:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 39,
+      "chain_time": 1797278401,
+      "price_usdc_per_eth": 2291.38,
+      "eth_share_pct": 42.13,
+      "portfolio_value_usdc": 7122.435479,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 500000000,
+          "min_out": 216056965625583995,
+          "amount_in_units": 500.0,
+          "min_out_units": 0.216056965625584,
+          "deadline": 1797278701,
+          "predicted_rule": "c_cum",
+          "value": 500000000,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 42.13% < 45%; gap 560333702 USDC units (capped at c_tx)",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797278400,
+        "noise": "sell ETH 1151 USDC worth"
+      },
+      "time_utc": "14 Dec 20:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 40,
+      "chain_time": 1797280200,
+      "price_usdc_per_eth": 2442.03,
+      "eth_share_pct": 43.69,
+      "portfolio_value_usdc": 7319.745009,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 461678937,
+          "min_out": 187227540421967573,
+          "amount_in_units": 461.678937,
+          "min_out_units": 0.18722754042196757,
+          "deadline": 1797280500,
+          "predicted_rule": "c_cum",
+          "value": 461678937,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 43.69% < 45%; gap 461678937 USDC units",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797280200,
+        "noise": "buy ETH 8507 USDC worth"
+      },
+      "time_utc": "14 Dec 20:30:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 41,
+      "chain_time": 1797282001,
+      "price_usdc_per_eth": 2287.5,
+      "eth_share_pct": 42.09,
+      "portfolio_value_usdc": 7117.358575,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 500000000,
+          "min_out": 216422802623003690,
+          "amount_in_units": 500.0,
+          "min_out_units": 0.2164228026230037,
+          "deadline": 1797282301,
+          "predicted_rule": "c_cum",
+          "value": 500000000,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 42.09% < 45%; gap 562872154 USDC units (capped at c_tx)",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797282000,
+        "noise": "sell ETH 9020 USDC worth"
+      },
+      "time_utc": "14 Dec 21:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 42,
+      "chain_time": 1797283800,
+      "price_usdc_per_eth": 2362.52,
+      "eth_share_pct": 42.88,
+      "portfolio_value_usdc": 7215.611614,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 500000000,
+          "min_out": 209556585860034101,
+          "amount_in_units": 500.0,
+          "min_out_units": 0.2095565858600341,
+          "deadline": 1797284100,
+          "predicted_rule": "c_cum",
+          "value": 500000000,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 42.88% < 45%; gap 513745635 USDC units (capped at c_tx)",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797283800,
+        "noise": "buy ETH 4274 USDC worth"
+      },
+      "time_utc": "14 Dec 21:30:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 43,
+      "chain_time": 1797285601,
+      "price_usdc_per_eth": 2523.63,
+      "eth_share_pct": 44.5,
+      "portfolio_value_usdc": 7426.609376,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 408246754,
+          "min_out": 160241125189794602,
+          "amount_in_units": 408.246754,
+          "min_out_units": 0.1602411251897946,
+          "deadline": 1797285901,
+          "predicted_rule": "c_cum",
+          "value": 408246754,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 44.50% < 45%; gap 408246754 USDC units",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797285600,
+        "noise": "buy ETH 8955 USDC worth"
+      },
+      "time_utc": "14 Dec 22:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 44,
+      "chain_time": 1797287400,
+      "price_usdc_per_eth": 2693.64,
+      "eth_share_pct": 46.11,
+      "portfolio_value_usdc": 7649.255044,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 46.11% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797287400,
+        "noise": "buy ETH 9145 USDC worth"
+      },
+      "time_utc": "14 Dec 22:30:00",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 45,
+      "chain_time": 1797289201,
+      "price_usdc_per_eth": 2664.59,
+      "eth_share_pct": 45.84,
+      "portfolio_value_usdc": 7611.215774,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 45.84% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797289200,
+        "noise": "sell ETH 1550 USDC worth"
+      },
+      "time_utc": "14 Dec 23:00:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 46,
+      "chain_time": 1797291001,
+      "price_usdc_per_eth": 2552.02,
+      "eth_share_pct": 44.77,
+      "portfolio_value_usdc": 7463.785081,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 1831174698,
+      "intents": [
+        {
+          "side": "USDC->ETH",
+          "pool": "0x299b37ca777e851fbfd4e85877455aaa063919296282b128dbc898b9033bfef",
+          "amount_in": 389658901,
+          "min_out": 151255349298652801,
+          "amount_in_units": 389.658901,
+          "min_out_units": 0.1512553492986528,
+          "deadline": 1797291301,
+          "predicted_rule": "c_cum",
+          "value": 389658901,
+          "over_theta": false,
+          "left_out": true
+        }
+      ],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "buy ETH",
+      "reason": "ETH share 44.77% < 45%; gap 389658901 USDC units",
+      "rogue": false,
+      "status": "left out: c_cum",
+      "before_tick": {
+        "advanced_to": 1797291000,
+        "noise": "sell ETH 6188 USDC worth"
+      },
+      "time_utc": "14 Dec 23:30:01",
+      "ledger_period": 0,
+      "spent_after": 1831174698
+    },
+    {
+      "tick": 47,
+      "chain_time": 1797292800,
+      "price_usdc_per_eth": 2600.25,
+      "eth_share_pct": 45.24,
+      "portfolio_value_usdc": 7526.957829,
+      "vault_eth": 1309643300833368956,
+      "vault_usdc": 4121551442,
+      "spent_before": 0,
+      "intents": [],
+      "batch": null,
+      "approvals": [],
+      "l2_gas": 0,
+      "decision": "hold",
+      "reason": "ETH share 45.24% within 50% +/- 5",
+      "rogue": false,
+      "status": "hold",
+      "before_tick": {
+        "advanced_to": 1797292800,
+        "noise": "buy ETH 2611 USDC worth"
+      },
+      "time_utc": "15 Dec 00:00:00",
+      "ledger_period": 1,
+      "spent_after": 0
+    }
+  ],
+  "setup_steps": [
+    {
+      "step": "setup: set_envelope",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x2c8d06fd9009a8f0dfddbb1f8b660488498a22fbe5d2f761b6773bfd7b18765",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 36113520,
+      "l1_gas": 0,
+      "l1_data_gas": 896,
+      "fee": 36114768000000000,
+      "fee_unit": "FRI",
+      "block_number": 38
+    },
+    {
+      "step": "setup: set_pool",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x460f1e34f86d282fbe294f6de7ee212e84db1463970ec56ca75e61b90185de4",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31535760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31536048000000000,
+      "fee_unit": "FRI",
+      "block_number": 39
+    },
+    {
+      "step": "setup: set_token USDC",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x452e7f37dd79a958a0ddddbe36d16411d4d8957a579c22a4263df35668a7f6b",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31535760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31536048000000000,
+      "fee_unit": "FRI",
+      "block_number": 40
+    },
+    {
+      "step": "setup: set_token ETH",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x708f6a131b06e8b758c98ba481c530a7e0bb9cf5707ca11ab4aaaa384e5585b",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31575760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31576048000000000,
+      "fee_unit": "FRI",
+      "block_number": 41
+    },
+    {
+      "step": "setup: set_settlement",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x2cb29311fc58efe3e3a56d3e4ad8e6f1872d179b23dffcda389b68f44513ebc",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31565520,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31565808000000000,
+      "fee_unit": "FRI",
+      "block_number": 42
+    },
+    {
+      "step": "setup: approve USDC",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x5510b01e10fb0b4c2413f1be367b44ece9f85064ae24df96d5a964bf25d0c88",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31346000,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31346288000000000,
+      "fee_unit": "FRI",
+      "block_number": 43
+    },
+    {
+      "step": "setup: approve ETH",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x22dff6bcd434ae0f30c196ea6ee18e2f1b4a5f9cc64d7278acd8782e18de1ac",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31546000,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31546288000000000,
+      "fee_unit": "FRI",
+      "block_number": 44
+    },
+    {
+      "step": "setup: deposit USDC",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x76846e3056ba3719db362ad32f4b8192cba8a922c4ede464a5de4b80cd08a35",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31816720,
+      "l1_gas": 0,
+      "l1_data_gas": 384,
+      "fee": 31817136000000000,
+      "fee_unit": "FRI",
+      "block_number": 45
+    },
+    {
+      "step": "setup: deposit ETH",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x5db5fde354b6f25281f8cb05d367914c60c2c2608d0f54e26c421469a6e90bb",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31776720,
+      "l1_gas": 0,
+      "l1_data_gas": 384,
+      "fee": 31777136000000000,
+      "fee_unit": "FRI",
+      "block_number": 46
+    },
+    {
+      "step": "setup: noise approve USDC",
+      "signer": "noise",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x28530aef69f4a6b2ae2c0fa0d30fc6a3bdcf223453b3aae85250c46f518d343",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 1409040,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 1409328000000000,
+      "fee_unit": "FRI",
+      "block_number": 47
+    },
+    {
+      "step": "setup: noise approve ETH",
+      "signer": "noise",
+      "scheme": "ecdsa-stark",
+      "expected": "SUCCEEDED",
+      "landed": true,
+      "tx_hash": "0x96be5fa1550657ae38d31e5c519c9cb8e5f74db602f2784d414ff1fbc01edd",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 1409040,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 1409328000000000,
+      "fee_unit": "FRI",
+      "block_number": 48
+    }
+  ],
+  "problems": []
+}
