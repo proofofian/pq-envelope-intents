@@ -1,0 +1,606 @@
+{
+  "ok": true,
+  "started_utc": "2026-12-11T19:46:23Z",
+  "rpc": "http://127.0.0.1:5050/rpc",
+  "chain_id": "SN_SEPOLIA",
+  "devnet_clock": {
+    "start": 1797249600,
+    "after_window": 1797940800
+  },
+  "versions": {
+    "starknet-devnet": "starknet-devnet 0.9.0",
+    "scarb": "scarb 2.18.0 (e6144df0f 2026-04-21)",
+    "snforge": "snforge 0.59.0",
+    "sncast": "sncast 0.59.0",
+    "node": "v20.19.0",
+    "python": "3.14.4",
+    "cairo-pq-verifiers commit": "bece5c07eeea5784e570c01108ec000d2d04ae40",
+    "falcon.py commit": "5145a818c9512b4a443507d3375e75dae3076af6",
+    "devnet spec version": "0.10.2"
+  },
+  "accounts": {
+    "funder": {
+      "scheme": "devnet predeployed (OZ, ECDSA)",
+      "address": "0x64b48806902a367c8598f4f95c305e8c1a1acba5f082d294a43793113115691"
+    },
+    "owner": {
+      "scheme": "falcon-512-poseidon",
+      "contract": "Falcon512PoseidonAccount",
+      "class_hash": "0x5a8ce500eb2c7c44a023d7bcfb624719244e90d82b8f4b7ceff6483697819f9",
+      "address": "0x2ca8400afe27c854d04f646335c6b7b3136e3aa499f701d14225694c5e0e4fa",
+      "key_file": "keys/owner.json",
+      "deploy": {
+        "transactionHash": "0x471281c57296571a65cc477c795185f02fb0f7bbf53f0afb8e3c0ec6d051d14",
+        "l2Gas": "45280800",
+        "feeFri": "45283840000000000"
+      },
+      "quickstart_transfer": {
+        "transactionHash": "0x262fdc137d21af1988938f8d3d17e5afa48c1cea867e1f227c0a4b0fed24e9c",
+        "l2Gas": "31144000",
+        "feeFri": "31144192000000000"
+      }
+    },
+    "agent": {
+      "scheme": "falcon-512-poseidon",
+      "contract": "Falcon512PoseidonAccount",
+      "class_hash": "0x5a8ce500eb2c7c44a023d7bcfb624719244e90d82b8f4b7ceff6483697819f9",
+      "address": "0x11cac1daafeb1553a82d0d77e7059856a489f016a2e8b31a11e90b4fdf27d45",
+      "key_file": "keys/agent.json",
+      "deploy": {
+        "transactionHash": "0x27e4861337f72b0d8aff5d2013dceee4d8928eaddedf587232383a60159581e",
+        "l2Gas": "45240800",
+        "feeFri": "45243840000000000"
+      },
+      "quickstart_transfer": {
+        "transactionHash": "0x4f443c99f3697bba34fd56027cc1f51dfe5292ba3509505899e555a81e58f61",
+        "l2Gas": "31144000",
+        "feeFri": "31144192000000000"
+      }
+    },
+    "ecdsa_agent": {
+      "scheme": "ecdsa-stark",
+      "contract": "EcdsaStarkAccount",
+      "class_hash": "0x31a9bfeee91378741cbf47a41a4328780e6f0aa9f8ba8e8f2d323119ef5895b",
+      "address": "0x10918b19e1e2779bacb7344bfa9482f834a8444a220411c5d1ce8430df9258c",
+      "key_file": null,
+      "deploy": {
+        "transactionHash": "0x2a35feb7ed54af6f500f68501f03d8a89b8a1ce25b9a52f7b93a6b8ff9371fb",
+        "l2Gas": "1097360",
+        "feeFri": "1097616000000000"
+      }
+    }
+  },
+  "contracts": {
+    "USDC": "0x00952f2ce429b5033096355d1975b0553815dd81af904794bfee3b089bb5be54",
+    "ETH": "0x014d03b419b7c5a1a3fefc6fef0dfe3e3166913895e34ce56ffe4951adbe7f9a",
+    "pool ETH/USDC (allowed)": "0x07e15eead47444b270eae37f6788d7a736af08890346b7c5b6e8adba5fe17736",
+    "pool2 ETH/USDC (not allowed)": "0x0265a7afc6d09c648f1e711cc99d52f746e455cba66c1d3fdfe3498c16c56111",
+    "EnvelopeRegistry": "0x07e43b387f394fbfef3f90fc8b28a9879fa2395b6dcd89b570ff2cc8834b2a3f",
+    "Settlement": "0x03c086172a5e5766f21b93d5f2cb3bab67bf10e1527759741fd2969b2a9cd933",
+    "class_hashes": {
+      "MockToken": "0x0093d02c19a0658204500a35857d74e6a9c9e74a17c336e75e8fd14c1fee77ea",
+      "MiniAMM": "0x002bebf6842deafc612174b3227703b564d3f899d9feb5940400f53f809e4d41",
+      "EnvelopeRegistry": "0x03b7bb3336ac7d23320cc6cc5ecb57e31610065721a2f85215c78fddaf83eb7d",
+      "Settlement": "0x03bc78b09007efc338094e61923b3fdc9b7c83298166ed4284f88c73c7c20277"
+    }
+  },
+  "envelope": {
+    "budget_token": "USDC",
+    "c_tx": 500000000,
+    "c_cum": 2000000000,
+    "period_secs": 86400,
+    "anchor": 1797206400,
+    "theta": 400000000,
+    "max_slippage_bps": 50,
+    "max_deadline_secs": 600,
+    "valid_from": 1797206400,
+    "valid_until": 1797897599
+  },
+  "steps": [
+    {
+      "step": "setup: set_envelope(agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x2898c7302590b90f0eebdef63be744d39f3dffaf49ff0d40e8738e75d37054c",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 36313520,
+      "l1_gas": 0,
+      "l1_data_gas": 896,
+      "fee": 36314768000000000,
+      "fee_unit": "FRI",
+      "block_number": 33
+    },
+    {
+      "step": "setup: set_pool(agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x6b627a85a9880bca8893cefbffdc96ad5d5e7042d7e2917b458e246ab8ba56e",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31575760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31576048000000000,
+      "fee_unit": "FRI",
+      "block_number": 34
+    },
+    {
+      "step": "setup: set_token USDC(agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x4dd763565f92e36b491e8deecc666a335367e2c13d54d6885e4ca3321d70e0b",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31375760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31376048000000000,
+      "fee_unit": "FRI",
+      "block_number": 35
+    },
+    {
+      "step": "setup: set_token ETH(agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x2e24ba7c17933f0ea00a15119bb2c8a03d77859b2a1764caf684216d0b15801",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31535760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31536048000000000,
+      "fee_unit": "FRI",
+      "block_number": 36
+    },
+    {
+      "step": "setup: set_settlement(agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x4af899acb151433f5d7ac2e03c5f22c45642c06470967c4f49a7f6999965ea1",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31565520,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31565808000000000,
+      "fee_unit": "FRI",
+      "block_number": 37
+    },
+    {
+      "step": "setup: set_envelope(ecdsa_agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x11f1d21d4ea8cfab3ac797d5f1367e8b40397c047d57ec0470648e507f8b8ce",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 36113520,
+      "l1_gas": 0,
+      "l1_data_gas": 896,
+      "fee": 36114768000000000,
+      "fee_unit": "FRI",
+      "block_number": 38
+    },
+    {
+      "step": "setup: set_pool(ecdsa_agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x2dfccb1e626cb88e2914578a89a6dde4e558bf1690185b8042641066e030f09",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31575760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31576048000000000,
+      "fee_unit": "FRI",
+      "block_number": 39
+    },
+    {
+      "step": "setup: set_token USDC(ecdsa_agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x5a96bd0c2c6768105f9f76da921d37f3078baadefd5321d49915819b377f92f",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31575760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31576048000000000,
+      "fee_unit": "FRI",
+      "block_number": 40
+    },
+    {
+      "step": "setup: set_token ETH(ecdsa_agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x7137e7d2e93e5a69f75ca8f9e43f47617aaec660bfc9656d2af51ccbd2191af",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31415760,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31416048000000000,
+      "fee_unit": "FRI",
+      "block_number": 41
+    },
+    {
+      "step": "setup: set_settlement(ecdsa_agent)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x1030cd57d21f43dce93d57f9f5d3ccbeccbeb024764df5901d31f1340d2a4fc",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31525520,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31525808000000000,
+      "fee_unit": "FRI",
+      "block_number": 42
+    },
+    {
+      "step": "setup: approve USDC",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x35a2b3dfd02da416d4b58c092bccb8ea9b69bde6dba5a9f0af47e3489f68a62",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31586000,
+      "l1_gas": 0,
+      "l1_data_gas": 256,
+      "fee": 31586288000000000,
+      "fee_unit": "FRI",
+      "block_number": 43
+    },
+    {
+      "step": "setup: deposit USDC",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x2b9af56d6f97263a6f72dbf0a0f81a46fd3a9309410911ef89f52099c34129f",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 31816720,
+      "l1_gas": 0,
+      "l1_data_gas": 384,
+      "fee": 31817136000000000,
+      "fee_unit": "FRI",
+      "block_number": 44
+    },
+    {
+      "step": "control (200 USDC)",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x5a1e7939b0190711c57cc7fbe59eb48d3d4903d6b7100402a79e3f4556ef554",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 34916720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 34917776000000000,
+      "fee_unit": "FRI",
+      "block_number": 45,
+      "usdc_in": 200000000,
+      "state_before": {
+        "nonce": 0,
+        "spent": 0,
+        "pending": 0
+      },
+      "state_after": {
+        "nonce": 1,
+        "spent": 200000000,
+        "pending": 0
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "control (200 USDC)",
+      "signer": "ecdsa_agent",
+      "scheme": "ecdsa-stark",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0xf8a1ec33aa4089920293845b8e630d744dca6eb19919d1e8fb460f481be277",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 7457760,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 7458784000000000,
+      "fee_unit": "FRI",
+      "block_number": 46,
+      "usdc_in": 200000000,
+      "state_before": {
+        "nonce": 0,
+        "spent": 0,
+        "pending": 0
+      },
+      "state_after": {
+        "nonce": 1,
+        "spent": 200000000,
+        "pending": 0
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "c_tx (501 USDC)",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "reverted: c_tx",
+      "landed": false,
+      "tx_hash": null,
+      "execution_status": "REJECTED_AT_ESTIMATE",
+      "revert_reasons": [
+        "c_tx"
+      ],
+      "l2_gas": null,
+      "fee": 0,
+      "fee_unit": "FRI",
+      "usdc_in": 501000000,
+      "state_before": {
+        "nonce": 1,
+        "spent": 200000000,
+        "pending": 0
+      },
+      "state_after": {
+        "nonce": 1,
+        "spent": 200000000,
+        "pending": 0
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "theta (450 USDC) submit",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "pending",
+      "landed": true,
+      "tx_hash": "0x7bb81f51e961be3ad3ce59af7db63a24a8d6a613169c4cffcb05a5f035d3473",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 37242800,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 37244112000000000,
+      "fee_unit": "FRI",
+      "block_number": 47,
+      "usdc_in": 450000000,
+      "state_before": {
+        "nonce": 1,
+        "spent": 200000000,
+        "pending": 0
+      },
+      "state_after": {
+        "nonce": 2,
+        "spent": 200000000,
+        "pending": 1
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "theta approve_pending(1)",
+      "signer": "owner",
+      "scheme": "falcon-512-poseidon",
+      "expected": "approved",
+      "landed": true,
+      "tx_hash": "0x2a55b946377ecb8023b961dc3d5153585934699f1b3068f6f07d486cca82ae8",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 33749760,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 33750720000000000,
+      "fee_unit": "FRI",
+      "block_number": 48,
+      "state_before": {
+        "nonce": 2,
+        "spent": 200000000,
+        "pending": 1
+      },
+      "state_after": {
+        "nonce": 2,
+        "spent": 650000000,
+        "pending": 1
+      },
+      "outcome_ok": true,
+      "pending_status_after": 2
+    },
+    {
+      "step": "c_cum buy #1 (380 USDC)",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x239c42857279b9f2d724a37dc2d5eee5755317d2df2839d822f852880416e0b",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 33710720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 33711680000000000,
+      "fee_unit": "FRI",
+      "block_number": 49,
+      "usdc_in": 380000000,
+      "state_before": {
+        "nonce": 2,
+        "spent": 650000000,
+        "pending": 1
+      },
+      "state_after": {
+        "nonce": 3,
+        "spent": 1030000000,
+        "pending": 1
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "c_cum buy #2 (380 USDC)",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x3335aa908f92fa82628d12b490b8e105557bd53e4114084e5474084b1951918",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 33710720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 33711680000000000,
+      "fee_unit": "FRI",
+      "block_number": 50,
+      "usdc_in": 380000000,
+      "state_before": {
+        "nonce": 3,
+        "spent": 1030000000,
+        "pending": 1
+      },
+      "state_after": {
+        "nonce": 4,
+        "spent": 1410000000,
+        "pending": 1
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "c_cum buy #3 (380 USDC)",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "executed",
+      "landed": true,
+      "tx_hash": "0x582fd56f9a9d3e1aa7a377e368eb0380902837ee9f8d85c1464112242404300",
+      "execution_status": "SUCCEEDED",
+      "revert_reason": null,
+      "l2_gas": 33670720,
+      "l1_gas": 0,
+      "l1_data_gas": 960,
+      "fee": 33671680000000000,
+      "fee_unit": "FRI",
+      "block_number": 51,
+      "usdc_in": 380000000,
+      "state_before": {
+        "nonce": 4,
+        "spent": 1410000000,
+        "pending": 1
+      },
+      "state_after": {
+        "nonce": 5,
+        "spent": 1790000000,
+        "pending": 1
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "c_cum buy #4 (380 USDC)",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "reverted: c_cum",
+      "landed": false,
+      "tx_hash": null,
+      "execution_status": "REJECTED_AT_ESTIMATE",
+      "revert_reasons": [
+        "c_cum"
+      ],
+      "l2_gas": null,
+      "fee": 0,
+      "fee_unit": "FRI",
+      "usdc_in": 380000000,
+      "state_before": {
+        "nonce": 5,
+        "spent": 1790000000,
+        "pending": 1
+      },
+      "state_after": {
+        "nonce": 5,
+        "spent": 1790000000,
+        "pending": 1
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "M (unlisted pool, 200 USDC)",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "reverted: M: pool",
+      "landed": false,
+      "tx_hash": null,
+      "execution_status": "REJECTED_AT_ESTIMATE",
+      "revert_reasons": [
+        "M: pool"
+      ],
+      "l2_gas": null,
+      "fee": 0,
+      "fee_unit": "FRI",
+      "usdc_in": 200000000,
+      "state_before": {
+        "nonce": 5,
+        "spent": 1790000000,
+        "pending": 1
+      },
+      "state_after": {
+        "nonce": 5,
+        "spent": 1790000000,
+        "pending": 1
+      },
+      "outcome_ok": true
+    },
+    {
+      "step": "W (22 Dec, 100 USDC)",
+      "signer": "agent",
+      "scheme": "falcon-512-poseidon",
+      "expected": "reverted: W: window",
+      "landed": false,
+      "tx_hash": null,
+      "execution_status": "REJECTED_AT_ESTIMATE",
+      "revert_reasons": [
+        "W: window"
+      ],
+      "l2_gas": null,
+      "fee": 0,
+      "fee_unit": "FRI",
+      "usdc_in": 100000000,
+      "state_before": {
+        "nonce": 5,
+        "spent": 0,
+        "pending": 1
+      },
+      "state_after": {
+        "nonce": 5,
+        "spent": 0,
+        "pending": 1
+      },
+      "outcome_ok": true
+    }
+  ],
+  "control_comparison": {
+    "falcon_control_l2_gas": 34916720,
+    "ecdsa_control_l2_gas": 7457760,
+    "difference_l2_gas": 27458960,
+    "falcon_control_fee_fri": 34917776000000000,
+    "ecdsa_control_fee_fri": 7458784000000000,
+    "difference_fee_fri": 27458992000000000
+  },
+  "problems": []
+}
